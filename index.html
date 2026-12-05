@@ -41,14 +41,18 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 112px
+            scroll-padding-top: 112px;
+            overflow-x: clip;
+            overscroll-behavior-x: none
         }
 
         body {
             margin: 0;
             color: var(--ink);
             font-size: 14px;
-            -webkit-font-smoothing: antialiased
+            -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+            overscroll-behavior-x: none
         }
 
         button, input, a {
@@ -3444,6 +3448,10 @@
             sub.style.setProperty('--submenu-shift', `${Math.round(shift)}px`);
         }
 
+        function positionAllSubmenus() {
+            document.querySelectorAll('.nav-group').forEach(positionSubmenu);
+        }
+
         function setMenuGroup(group, open) {
             const sub = group.querySelector('.ui-submenu');
             const btn = group.querySelector('.nav-link');
@@ -3502,10 +3510,8 @@
                 });
             });
 
-            window.addEventListener('resize', () => {
-                const openGroup = document.querySelector('.nav-group.is-open');
-                if (openGroup) positionSubmenu(openGroup);
-            }, { passive: true });
+            // 替换原来的 resize 监听（原本只更新 .nav-group.is-open）
+            window.addEventListener('resize', positionAllSubmenus, { passive: true });
 
             document.addEventListener('click', event => {
                 if (!event.target.closest('.nav-group')) {
@@ -3526,6 +3532,8 @@
         }
 
         initNavInteractions();
+        positionAllSubmenus();
+        document.fonts?.ready.then(positionAllSubmenus);
 
         // 统一设置当前激活标签的高亮状态
         document.querySelectorAll('.nav-link').forEach(link => {
