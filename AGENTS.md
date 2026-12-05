@@ -7,7 +7,7 @@
    - **Exception (Preserved Traditional Chinese Verses)**: On `index.html`, keep the two classical poetic lines in Traditional Chinese verbatim:
      - `“彩縷織錦，方寸棲靈。<br>以智慧之度量，雕琢器皿之榮美。”`
      - `微塵出造化，氣息動生靈.`
-   - Do not convert `href="https://土块.art"` or existing binary media filenames (such as `audio/言叶之庭.aac`) when editing markup.
+   - Do not convert `href="https://土块.art"` or existing binary media filenames (such as `audio/intro.flac` / `audio/intro.m4a`) when editing markup.
 
 2. **All Embedded Tool Pages & Shared UI Libraries (Pure English Only)**:
    - **Every web page intended to be embedded inside `index.html`'s `<iframe id="component-frame">` MUST be written strictly in pure English (`<html lang="en">`)** — including `TuKuaiUI/TuKuaiUI.html`, `TuKuaiEXE/TuKuaiEXE.html`, and any new tool pages added under `sections.json`.
