@@ -43,26 +43,35 @@
   {
     "id": "yellow",
     "name": "IO",
-    "badge": "00",
+    "badge": "01",
     "color": "yellow",
     "href": "?view=yellow",
     "ariaLabel": "第三个组件板块，黄色，IO",
     "description": "The fundamental problem of communication is that of reproducing at one point either exactly or approximately a message selected at another point. — Claude E. Shannon",
-    "keywords": "黄色 日光 yellow io 03 Claude Shannon",
-    "status": "planned",
+    "keywords": "黄色 日光 yellow io 03 Claude Shannon kuaistore storage indexeddb localstorage kv ttl 存储 本地存储 缓存",
+    "status": "group",
     "label": "03 / IO",
     "sculpture": "sun",
-    "children": []
+    "children": [
+      {
+        "id": "kuaistore",
+        "name": "KuaiStore",
+        "description": "Zero-Dependency Universal KV & Binary Storage (IndexedDB · TTL · Snapshots)",
+        "keywords": "kuaistore storage indexeddb localstorage memory kv binary ttl namespace snapshot 存储 本地存储 缓存",
+        "status": "available",
+        "url": "KuaiStore/KuaiStore.html"
+      }
+    ]
   },
   {
     "id": "purple",
     "name": "Net",
-    "badge": "01",
+    "badge": "02",
     "color": "purple",
     "href": "?view=purple",
     "ariaLabel": "第四个组件板块，紫色，Net",
     "description": "The Web as I envisaged it, we have not seen it yet. The future is still so much bigger than the past. — Sir Tim Berners-Lee",
-    "keywords": "紫色 想象 purple net 04 Tim Berners-Lee kuaiblog blog 博客 docsify markdown rss npm",
+    "keywords": "紫色 想象 purple net 04 Tim Berners-Lee kuaiblog blog 博客 docsify markdown rss npm kuaifetch kf fetch http request 请求",
     "status": "group",
     "label": "04 / NET",
     "sculpture": "layers",
@@ -74,6 +83,14 @@
         "keywords": "kuaiblog blog docsify markdown npm cli rss mermaid mathjax theme 博客 静态博客",
         "status": "available",
         "url": "KuaiBlog/KuaiBlog.html"
+      },
+      {
+        "id": "kuaifetch",
+        "name": "KuaiFetch",
+        "description": "Tiny Zero-Dependency Fetch Wrapper (Timeout · Retry · Auto JSON · Structured Errors)",
+        "keywords": "kuaifetch kf fetch http request api json timeout retry stream npm 请求 网络 接口",
+        "status": "available",
+        "url": "KuaiFetch/KuaiFetch.html"
       }
     ]
   },
