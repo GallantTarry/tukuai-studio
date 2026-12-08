@@ -41,7 +41,6 @@
             --neutral-faint: #98a0ac;
             --neutral-line: #e5e5e5;
             --blue: #3989ec;
-            --blue-soft: rgba(57, 137, 236, 0.12);
             --ease: cubic-bezier(.22, 1, .36, 1);
         }
 
@@ -55,7 +54,6 @@
             --neutral-faint: #7b828e;
             --neutral-line: #303030;
             --blue: #7ab7ff;
-            --blue-soft: rgba(122, 183, 255, 0.14);
         }
 
         * {
@@ -75,8 +73,10 @@
             background: var(--page);
             color: var(--neutral-ink);
             font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            padding: calc(40px + env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) calc(80px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+            padding: calc(40px + env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
             line-height: 1.65;
             overflow-x: clip;
             scrollbar-width: thin;
@@ -94,6 +94,13 @@
             margin: 0 auto;
             width: 100%;
             min-width: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-main {
+            margin: auto 0;
         }
 
         /* ================= Hero Header ================= */
@@ -150,7 +157,7 @@
 
         /* ================= Guide / Destination Cards ================= */
         .guide-section {
-            margin-bottom: 38px;
+            margin-bottom: 0;
         }
 
         .guide-grid {
@@ -266,203 +273,9 @@
             }
         }
 
-        /* ================= README Documentation ================= */
-        .readme {
-            border-top: 1px solid var(--neutral-line);
-            padding-top: 32px;
-            min-width: 0;
-        }
-
-        .readme h2 {
-            font-size: 1.2rem;
-            font-weight: 650;
-            color: var(--neutral-ink);
-            margin: 34px 0 12px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--neutral-line);
-            letter-spacing: -0.01em;
-        }
-
-        .readme h2:first-child {
-            margin-top: 0;
-        }
-
-        .readme h3 {
-            font-size: 0.96rem;
-            font-weight: 600;
-            color: var(--neutral-ink);
-            margin: 22px 0 8px;
-        }
-
-        .readme p {
-            font-size: 0.9rem;
-            color: var(--neutral-muted);
-            margin: 10px 0;
-            overflow-wrap: break-word;
-        }
-
-        .readme ul {
-            padding-left: 20px;
-            margin: 10px 0;
-            display: grid;
-            gap: 8px;
-        }
-
-        .readme li {
-            font-size: 0.9rem;
-            color: var(--neutral-muted);
-        }
-
-        .readme strong {
-            color: var(--neutral-ink);
-            font-weight: 600;
-        }
-
-        .readme a {
-            color: var(--blue);
-            text-decoration: none;
-        }
-
-        .readme a:hover {
-            text-decoration: underline;
-        }
-
-        .readme code {
-            font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
-            font-size: 0.82em;
-            background: var(--surface);
-            border: 1px solid var(--neutral-line);
-            color: var(--neutral-ink);
-            padding: 1px 6px;
-            border-radius: 4px;
-        }
-
-        /* ================= Code Blocks with Copy ================= */
-        .code-block {
-            margin: 12px 0;
-            border-radius: 10px;
-            background: var(--surface);
-            border: 1px solid var(--neutral-line);
-            overflow: hidden;
-            max-width: 100%;
-        }
-
-        .code-block-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 7px 12px 7px 14px;
-            border-bottom: 1px solid var(--neutral-line);
-            background: var(--surface-raised);
-        }
-
-        .code-lang {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.72rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--neutral-faint);
-            font-weight: 600;
-        }
-
-        .copy-btn {
-            background: var(--surface);
-            color: var(--neutral-muted);
-            border: 1px solid var(--neutral-line);
-            border-radius: 5px;
-            padding: 3px 10px;
-            font-size: 0.74rem;
-            font-weight: 500;
-            font-family: inherit;
-            cursor: pointer;
-            transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
-            touch-action: manipulation;
-        }
-
-        @media (hover: hover) {
-            .copy-btn:hover {
-                border-color: var(--blue);
-                color: var(--blue);
-            }
-        }
-
-        .copy-btn.copied {
-            border-color: var(--blue);
-            background: var(--blue-soft);
-            color: var(--blue);
-        }
-
-        .code-block pre {
-            margin: 0;
-            padding: 14px 16px;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .code-block pre code {
-            background: transparent;
-            border: none;
-            padding: 0;
-            font-size: 0.82rem;
-            line-height: 1.6;
-            color: var(--neutral-ink);
-            white-space: pre;
-            display: block;
-        }
-
-        .readme blockquote {
-            margin: 16px 0;
-            padding: 11px 15px;
-            border-left: 3px solid var(--blue);
-            background: var(--surface);
-            border-radius: 0 8px 8px 0;
-            font-size: 0.88rem;
-            color: var(--neutral-muted);
-        }
-
-        /* ================= Tables ================= */
-        .table-wrap {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            margin: 12px 0 18px;
-            border: 1px solid var(--neutral-line);
-            border-radius: 10px;
-            background: var(--surface-raised);
-        }
-
-        .readme table {
-            width: 100%;
-            min-width: 500px;
-            border-collapse: collapse;
-            font-size: 0.85rem;
-            text-align: left;
-        }
-
-        .readme th,
-        .readme td {
-            padding: 10px 14px;
-            border-bottom: 1px solid var(--neutral-line);
-        }
-
-        .readme tr:last-child td {
-            border-bottom: none;
-        }
-
-        .readme th {
-            background: var(--surface);
-            color: var(--neutral-ink);
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .readme td {
-            color: var(--neutral-muted);
-        }
-
         /* ================= Footer ================= */
         .page-footer {
-            margin-top: 48px;
+            margin-top: 40px;
             padding-top: 20px;
             border-top: 1px solid var(--neutral-line);
             text-align: center;
@@ -481,7 +294,7 @@
 
         @media (max-width: 768px) {
             body {
-                padding: calc(24px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) calc(60px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+                padding: calc(24px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
             }
             header {
                 margin-bottom: 28px;
@@ -489,314 +302,74 @@
             .guide-grid {
                 grid-template-columns: 1fr;
             }
-            .readme {
-                padding-top: 24px;
-            }
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- Hero Header -->
-    <header>
-        <div class="header-eyebrow">COMP / TUKUAI-UI</div>
-        <h1>TuKuai-UI</h1>
-        <p class="subtitle">
-            Drop-in glassmorphism Audio &amp; Video Web Components — single file, zero dependencies, 5 built-in themes.
-            Works seamlessly in plain HTML, Markdown/Docsify blogs, React, Vue, and SSR frameworks.
-        </p>
-        <div class="badge-bar">
-            <span class="badge">v1.0.0</span>
-            <span class="badge">Zero Dependencies</span>
-            <span class="badge">5 Built-in Themes</span>
-            <span class="badge">MIT License</span>
-        </div>
-    </header>
-
-    <!-- Guide & External Destination Links -->
-    <section class="guide-section" aria-label="Project Navigation">
-        <div class="guide-grid">
-            <a class="guide-card" href="https://github.com/GallantTarry/tukuai-ui" target="_blank" rel="noopener noreferrer">
-                <div class="guide-card-top">
-                    <span class="guide-card-label">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.03 11.03 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-                        GitHub Repository
-                    </span>
-                    <span class="guide-card-arrow" aria-hidden="true">&#8599;</span>
-                </div>
-                <span class="guide-card-desc">Source code, TypeScript definitions, issues, and repository docs.</span>
-            </a>
-
-            <a class="guide-card" href="https://www.npmjs.com/package/tukuai-ui" target="_blank" rel="noopener noreferrer">
-                <div class="guide-card-top">
-                    <span class="guide-card-label">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></svg>
-                        npm Package
-                    </span>
-                    <span class="guide-card-arrow" aria-hidden="true">&#8599;</span>
-                </div>
-                <span class="guide-card-desc">Install <code>tukuai-ui</code> via npm or load directly through jsDelivr CDN.</span>
-            </a>
-
-            <a class="guide-card" href="https://github.com/GallantTarry/tukuai-ui/releases" target="_blank" rel="noopener noreferrer">
-                <div class="guide-card-top">
-                    <span class="guide-card-label">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                        Releases · v1.0.0
-                    </span>
-                    <span class="guide-card-arrow" aria-hidden="true">&#8599;</span>
-                </div>
-                <span class="guide-card-desc">Download the standalone single-file <code>tukuai-ui.min.js</code> bundle.</span>
-            </a>
-        </div>
-
-        <div class="guide-sublinks">
-            <a class="pill-link" href="https://cdn.jsdelivr.net/npm/tukuai-ui@1/tukuai-ui.min.js" target="_blank" rel="noopener noreferrer">jsDelivr CDN &#8599;</a>
-            <a class="pill-link" href="https://github.com/GallantTarry/tukuai-ui/blob/main/README.md" target="_blank" rel="noopener noreferrer">README (English) &#8599;</a>
-            <a class="pill-link" href="https://github.com/GallantTarry/tukuai-ui/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer">README (zh-CN) &#8599;</a>
-            <a class="pill-link" href="https://github.com/GallantTarry/tukuai-ui/issues" target="_blank" rel="noopener noreferrer">Issues &#8599;</a>
-        </div>
-    </section>
-
-    <!-- README.md Documentation -->
-    <article class="readme">
-        <h2>Highlights</h2>
-        <ul>
-            <li><strong>Two native Custom Elements</strong>: <code>&lt;tukuai-audio&gt;</code> and <code>&lt;tukuai-player&gt;</code>, usable anywhere HTML is accepted.</li>
-            <li><strong>5 built-in themes</strong>: <code>dark</code> (default), <code>light</code>, <code>sunset</code>, <code>ocean</code>, <code>neon</code>.</li>
-            <li><strong>Desktop &amp; touch ready</strong>: Pointer Events support for smooth scrubbing on mouse, trackpad, and mobile screens.</li>
-            <li><strong>Smart video features</strong>: Auto-hiding control bar, frame screenshot download, fullscreen toggle, <code>muted</code>/<code>autoplay</code>, and automatic CORS fallback.</li>
-            <li><strong>Zero bloat &amp; SSR-safe</strong>: Single script with self-injected CSS, clean lifecycle teardown for SPAs, and safe no-op during server-side rendering.</li>
-        </ul>
-
-        <h2>Quick Start</h2>
-
-        <h3>Option 1: Browser CDN (Zero Build)</h3>
-        <div class="code-block">
-            <div class="code-block-bar">
-                <span class="code-lang">html</span>
-                <button type="button" class="copy-btn" data-copy>Copy</button>
+    <main class="page-main">
+        <!-- Hero Header -->
+        <header>
+            <div class="header-eyebrow">COMP / TUKUAI-UI</div>
+            <h1>TuKuai-UI</h1>
+            <p class="subtitle">
+                Drop-in glassmorphism Audio &amp; Video Web Components — single file, zero dependencies, 5 built-in themes.
+                Works seamlessly in plain HTML, Markdown/Docsify blogs, React, Vue, and SSR frameworks.
+            </p>
+            <div class="badge-bar">
+                <span class="badge">v1.0.0</span>
+                <span class="badge">Zero Dependencies</span>
+                <span class="badge">5 Built-in Themes</span>
+                <span class="badge">MIT License</span>
             </div>
-            <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/tukuai-ui@1/tukuai-ui.min.js"&gt;&lt;/script&gt;
+        </header>
 
-&lt;!-- Audio Player --&gt;
-&lt;tukuai-audio
-  theme="dark"
-  url="https://example.com/music.mp3"
-  name="For River"
-  artist="Kan Gao"
-  cover="https://example.com/cover.jpg"
-  loop&gt;
-&lt;/tukuai-audio&gt;
+        <!-- Guide & External Destination Links -->
+        <section class="guide-section" aria-label="Project Navigation">
+            <div class="guide-grid">
+                <a class="guide-card" href="https://github.com/GallantTarry/tukuai-ui" target="_blank" rel="noopener noreferrer">
+                    <div class="guide-card-top">
+                        <span class="guide-card-label">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.03 11.03 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                            GitHub Repository
+                        </span>
+                        <span class="guide-card-arrow" aria-hidden="true">&#8599;</span>
+                    </div>
+                    <span class="guide-card-desc">Source code, TypeScript definitions, issues, and repository docs.</span>
+                </a>
 
-&lt;!-- Video Player --&gt;
-&lt;tukuai-player
-  theme="neon"
-  url="https://example.com/demo.mp4"
-  title="Demo Clip"
-  pic="https://example.com/poster.jpg"&gt;
-&lt;/tukuai-player&gt;</code></pre>
-        </div>
+                <a class="guide-card" href="https://www.npmjs.com/package/tukuai-ui" target="_blank" rel="noopener noreferrer">
+                    <div class="guide-card-top">
+                        <span class="guide-card-label">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></svg>
+                            npm Package
+                        </span>
+                        <span class="guide-card-arrow" aria-hidden="true">&#8599;</span>
+                    </div>
+                    <span class="guide-card-desc">Install <code>tukuai-ui</code> via npm or load directly through jsDelivr CDN.</span>
+                </a>
 
-        <h3>Option 2: npm (Vite / React / Vue / Next.js)</h3>
-        <div class="code-block">
-            <div class="code-block-bar">
-                <span class="code-lang">bash</span>
-                <button type="button" class="copy-btn" data-copy>Copy</button>
+                <a class="guide-card" href="https://github.com/GallantTarry/tukuai-ui/releases" target="_blank" rel="noopener noreferrer">
+                    <div class="guide-card-top">
+                        <span class="guide-card-label">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                            Releases · v1.0.0
+                        </span>
+                        <span class="guide-card-arrow" aria-hidden="true">&#8599;</span>
+                    </div>
+                    <span class="guide-card-desc">Download the standalone single-file <code>tukuai-ui.min.js</code> bundle.</span>
+                </a>
             </div>
-            <pre><code>npm install tukuai-ui</code></pre>
-        </div>
 
-        <div class="code-block">
-            <div class="code-block-bar">
-                <span class="code-lang">js</span>
-                <button type="button" class="copy-btn" data-copy>Copy</button>
+            <div class="guide-sublinks">
+                <a class="pill-link" href="https://cdn.jsdelivr.net/npm/tukuai-ui@1/tukuai-ui.min.js" target="_blank" rel="noopener noreferrer">jsDelivr CDN &#8599;</a>
+                <a class="pill-link" href="https://github.com/GallantTarry/tukuai-ui/blob/main/README.md" target="_blank" rel="noopener noreferrer">README (English) &#8599;</a>
+                <a class="pill-link" href="https://github.com/GallantTarry/tukuai-ui/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer">README (zh-CN) &#8599;</a>
+                <a class="pill-link" href="https://github.com/GallantTarry/tukuai-ui/issues" target="_blank" rel="noopener noreferrer">Issues &#8599;</a>
             </div>
-            <pre><code>// Registers &lt;tukuai-audio&gt; and &lt;tukuai-player&gt; globally
-import 'tukuai-ui';</code></pre>
-        </div>
-
-        <h3>Option 3: Single-File Copy</h3>
-        <p>Download <code>tukuai-ui.min.js</code> from <a href="https://github.com/GallantTarry/tukuai-ui/releases" target="_blank" rel="noopener noreferrer">Releases</a> and include it with <code>&lt;script src="./tukuai-ui.min.js"&gt;&lt;/script&gt;</code>.</p>
-
-        <h2>Themes</h2>
-        <p>Switch themes with the <code>theme</code> attribute (legacy <code>mode</code> attribute is also supported):</p>
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                <tr>
-                    <th>Theme</th>
-                    <th>Palette</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td><code>dark</code> <em>(default)</em></td>
-                    <td>Obsidian glass with emerald-to-blue gradient</td>
-                </tr>
-                <tr>
-                    <td><code>light</code></td>
-                    <td>Pastel frosted glass with pink-violet gradient</td>
-                </tr>
-                <tr>
-                    <td><code>sunset</code></td>
-                    <td>Warm espresso glass with amber-orange glow</td>
-                </tr>
-                <tr>
-                    <td><code>ocean</code></td>
-                    <td>Deep navy glass with sky-cyan accents</td>
-                </tr>
-                <tr>
-                    <td><code>neon</code></td>
-                    <td>Midnight purple glass with magenta-cyan glow</td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="code-block">
-            <div class="code-block-bar">
-                <span class="code-lang">html</span>
-                <button type="button" class="copy-btn" data-copy>Copy</button>
-            </div>
-            <pre><code>&lt;tukuai-audio theme="ocean" url="./track.mp3" name="Ocean Waves"&gt;&lt;/tukuai-audio&gt;
-&lt;tukuai-player theme="sunset" url="./clip.mp4" title="Sunset"&gt;&lt;/tukuai-player&gt;</code></pre>
-        </div>
-
-        <h2>Attributes Reference</h2>
-
-        <h3><code>&lt;tukuai-audio&gt;</code></h3>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                <tr>
-                    <th>Attribute</th>
-                    <th>Alias</th>
-                    <th>Default</th>
-                    <th>Description</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td><code>url</code></td>
-                    <td><code>src</code></td>
-                    <td><code>""</code></td>
-                    <td>Audio file URL (<code>.mp3</code>, <code>.wav</code>, <code>.flac</code>, <code>.ogg</code>, etc.)</td>
-                </tr>
-                <tr>
-                    <td><code>name</code></td>
-                    <td><code>title</code></td>
-                    <td><code>"Unknown Audio"</code></td>
-                    <td>Track title</td>
-                </tr>
-                <tr>
-                    <td><code>artist</code></td>
-                    <td><code>author</code></td>
-                    <td><code>""</code></td>
-                    <td>Artist or subtitle</td>
-                </tr>
-                <tr>
-                    <td><code>cover</code></td>
-                    <td><code>pic</code></td>
-                    <td>Built-in SVG</td>
-                    <td>Square cover artwork URL</td>
-                </tr>
-                <tr>
-                    <td><code>theme</code></td>
-                    <td><code>mode</code></td>
-                    <td><code>"dark"</code></td>
-                    <td><code>dark</code> | <code>light</code> | <code>sunset</code> | <code>ocean</code> | <code>neon</code></td>
-                </tr>
-                <tr>
-                    <td><code>loop</code></td>
-                    <td>—</td>
-                    <td><code>false</code></td>
-                    <td>Enable loop playback (<code>loop</code> or <code>loop="true"</code>)</td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <h3><code>&lt;tukuai-player&gt;</code></h3>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                <tr>
-                    <th>Attribute</th>
-                    <th>Alias</th>
-                    <th>Default</th>
-                    <th>Description</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td><code>url</code></td>
-                    <td><code>src</code></td>
-                    <td><code>""</code></td>
-                    <td>Video file URL (<code>.mp4</code>, <code>.webm</code>, etc.)</td>
-                </tr>
-                <tr>
-                    <td><code>title</code></td>
-                    <td>—</td>
-                    <td><code>"TuKuai Video"</code></td>
-                    <td>Filename prefix used when capturing a video frame</td>
-                </tr>
-                <tr>
-                    <td><code>pic</code></td>
-                    <td><code>poster</code></td>
-                    <td><code>""</code></td>
-                    <td>Poster preview image URL</td>
-                </tr>
-                <tr>
-                    <td><code>theme</code></td>
-                    <td><code>mode</code></td>
-                    <td><code>"dark"</code></td>
-                    <td><code>dark</code> | <code>light</code> | <code>sunset</code> | <code>ocean</code> | <code>neon</code></td>
-                </tr>
-                <tr>
-                    <td><code>loop</code></td>
-                    <td>—</td>
-                    <td><code>false</code></td>
-                    <td>Enable loop playback</td>
-                </tr>
-                <tr>
-                    <td><code>autoplay</code></td>
-                    <td>—</td>
-                    <td><code>false</code></td>
-                    <td>Auto-start playback (pair with <code>muted</code> for browser policies)</td>
-                </tr>
-                <tr>
-                    <td><code>muted</code></td>
-                    <td>—</td>
-                    <td><code>false</code></td>
-                    <td>Start video muted</td>
-                </tr>
-                <tr>
-                    <td><code>crossorigin</code></td>
-                    <td>—</td>
-                    <td><code>"anonymous"</code></td>
-                    <td>CORS mode for frame capture; set <code>"none"</code> to disable</td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <blockquote>All attributes are reactive—updating them via <code>element.setAttribute(...)</code> updates the player live.</blockquote>
-
-        <h2>Build</h2>
-        <div class="code-block">
-            <div class="code-block-bar">
-                <span class="code-lang">bash</span>
-                <button type="button" class="copy-btn" data-copy>Copy</button>
-            </div>
-            <pre><code>npm run build</code></pre>
-        </div>
-
-        <h2>License</h2>
-        <p><a href="https://github.com/GallantTarry/tukuai-ui/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> &copy; TuKuai</p>
-    </article>
+        </section>
+    </main>
 
     <footer class="page-footer">
         MIT License &copy; TuKuai &middot;
@@ -820,46 +393,6 @@ import 'tukuai-ui';</code></pre>
             if (event.data && event.data.type === 'tukuai-theme') {
                 applyTheme(event.data.theme);
             }
-        });
-
-        function copyToClipboard(text) {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                return navigator.clipboard.writeText(text);
-            }
-            return new Promise((resolve, reject) => {
-                const area = document.createElement('textarea');
-                area.value = text;
-                area.setAttribute('readonly', '');
-                area.style.position = 'fixed';
-                area.style.opacity = '0';
-                document.body.appendChild(area);
-                area.select();
-                try {
-                    document.execCommand('copy');
-                    resolve();
-                } catch (err) {
-                    reject(err);
-                } finally {
-                    document.body.removeChild(area);
-                }
-            });
-        }
-
-        document.querySelectorAll('[data-copy]').forEach((btn) => {
-            let timer;
-            btn.addEventListener('click', () => {
-                const code = btn.closest('.code-block')?.querySelector('pre code');
-                if (!code) return;
-                copyToClipboard(code.textContent).then(() => {
-                    btn.textContent = 'Copied';
-                    btn.classList.add('copied');
-                    clearTimeout(timer);
-                    timer = setTimeout(() => {
-                        btn.textContent = 'Copy';
-                        btn.classList.remove('copied');
-                    }, 1600);
-                }).catch(() => {});
-            });
         });
     })();
 </script>
