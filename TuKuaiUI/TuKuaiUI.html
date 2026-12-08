@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <title>TuKuai UI Audio &amp; Video Components · Showcase &amp; Guide</title>
+    <title>TuKuai-UI v1.0.0 — Audio & Video Web Components</title>
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="96x96" href="../imgs/favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="192x192" href="../imgs/favicon-192x192.png">
@@ -23,8 +23,8 @@
         })();
     </script>
 
-    <!-- Single-file import: loads all Web Components and 5 themes with Shadow DOM style isolation -->
-    <script src="../assets/tukuai-ui.min.js"></script>
+    <!-- Single-file CDN import directly from npm/jsDelivr release -->
+    <script src="https://cdn.jsdelivr.net/npm/tukuai-ui@1/tukuai-ui.min.js"></script>
 
     <style>
         /* ==========================================================================
@@ -35,6 +35,7 @@
             --page: #ffffff;
             --surface: #f6f6f6;
             --surface-raised: #ffffff;
+            --stage-bg: #f1f3f5;
             --neutral-ink: #242424;
             --neutral-muted: #777777;
             --neutral-faint: #999999;
@@ -50,6 +51,7 @@
             --page: #111111;
             --surface: #191919;
             --surface-raised: #1d1d1d;
+            --stage-bg: #141416;
             --neutral-ink: #e9e9e9;
             --neutral-muted: #aaaaaa;
             --neutral-faint: #858585;
@@ -75,7 +77,7 @@
         body {
             background: var(--page);
             color: var(--neutral-ink);
-            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
             padding: 40px 20px calc(80px + env(safe-area-inset-bottom, 0px));
             min-height: 100vh;
             line-height: 1.6;
@@ -85,7 +87,6 @@
             transition: background 0.25s var(--ease), color 0.25s var(--ease);
         }
 
-        /* Minimalist Thin Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -102,12 +103,11 @@
         }
 
         .container {
-            max-width: 880px;
+            max-width: 920px;
             margin: 0 auto;
             width: 100%;
         }
 
-        /* Keep custom media components within viewport bounds */
         tukuai-audio,
         tukuai-player {
             display: block;
@@ -115,10 +115,10 @@
             max-width: 100%;
         }
 
-        /* ================= Header Section ================= */
+        /* ================= Hero Header & Theme Dock ================= */
         header {
             text-align: center;
-            margin-bottom: 48px;
+            margin-bottom: 42px;
             padding-top: 8px;
         }
 
@@ -133,70 +133,239 @@
         }
 
         h1 {
-            font-size: clamp(1.8rem, 4.5vw, 2.4rem);
-            font-weight: 700;
+            font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+            font-weight: 750;
             color: var(--neutral-ink);
             margin-bottom: 12px;
-            letter-spacing: -0.5px;
-            line-height: 1.25;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
         }
 
         .subtitle {
             color: var(--neutral-muted);
             font-size: 0.95rem;
-            margin-bottom: 22px;
+            margin: 0 auto 20px;
             max-width: 620px;
-            margin-left: auto;
-            margin-right: auto;
             line-height: 1.7;
         }
 
-        .badge-bar {
+        .repo-links {
             display: flex;
             justify-content: center;
             gap: 10px;
             flex-wrap: wrap;
+            margin-bottom: 26px;
         }
 
-        .badge {
+        .repo-link,
+        .repo-link:visited {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            border-radius: 999px;
             background: var(--surface);
             border: 1px solid var(--neutral-line);
-            padding: 5px 14px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            color: var(--neutral-muted);
-            letter-spacing: 0.2px;
+            color: var(--neutral-ink);
+            font-size: 0.82rem;
+            font-weight: 500;
+            text-decoration: none;
             transition: all 0.2s var(--ease);
         }
 
-        .badge:hover {
-            color: var(--neutral-ink);
-            border-color: var(--neutral-muted);
+        .repo-link:hover {
+            border-color: var(--blue);
+            color: var(--blue);
             background: var(--surface-raised);
+            transform: translateY(-1px);
         }
 
-        /* ================= CDN Quick-Start Card & Panels ================= */
-        .cdn-card {
+        .repo-link svg {
+            flex-shrink: 0;
+        }
+
+        /* 5-Theme Interactive Dock (matches index.html layout) */
+        .theme-dock {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            padding: 6px;
+            border-radius: 999px;
             background: var(--surface);
             border: 1px solid var(--neutral-line);
-            border-radius: 12px;
+        }
+
+        .theme-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 15px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--neutral-muted);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.22s var(--ease);
+        }
+
+        .theme-pill:hover {
+            color: var(--neutral-ink);
+        }
+
+        .theme-pill.active {
+            color: var(--neutral-ink);
+            background: var(--surface-raised);
+            border-color: var(--neutral-line);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .swatch-dark { background: linear-gradient(135deg, #10b981, #3b82f6); }
+        .swatch-light { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
+        .swatch-sunset { background: linear-gradient(135deg, #f59e0b, #e11d48); }
+        .swatch-ocean { background: linear-gradient(135deg, #38bdf8, #6366f1); }
+        .swatch-neon { background: linear-gradient(135deg, #d946ef, #06b6d4); }
+
+        /* ================= Showcase Cards (index.html pattern) ================= */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--neutral-line);
+            border-radius: 16px;
             padding: 24px;
-            margin-bottom: 40px;
+            margin-bottom: 28px;
             transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
         }
 
+        .card-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--neutral-ink);
+            letter-spacing: -0.01em;
+        }
+
+        .tag-chip {
+            font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: var(--surface-raised);
+            border: 1px solid var(--neutral-line);
+            color: var(--blue);
+        }
+
+        .card-desc {
+            margin-top: 6px;
+            font-size: 0.85rem;
+            color: var(--neutral-muted);
+            max-width: 640px;
+        }
+
+        .hidden-input {
+            display: none;
+        }
+
+        .stage {
+            padding: 22px 18px;
+            border-radius: 12px;
+            background: var(--stage-bg);
+            border: 1px solid var(--neutral-line);
+        }
+
+        .stage tukuai-audio,
+        .stage tukuai-player {
+            margin: 4px auto;
+        }
+
+        .code-bar {
+            margin-top: 12px;
+            padding: 10px 12px 10px 14px;
+            border-radius: 10px;
+            background: var(--surface-raised);
+            border: 1px solid var(--neutral-line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .code-bar code {
+            font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+            font-size: 0.8rem;
+            color: var(--neutral-muted);
+            white-space: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .code-bar code::-webkit-scrollbar {
+            display: none;
+        }
+
+        .video-status {
+            min-height: 240px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: var(--neutral-muted);
+            font-size: 0.88rem;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .spinner {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2.5px solid var(--neutral-line);
+            border-top-color: var(--blue);
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ================= Quick-Start Card (CDN & npm) ================= */
         .cdn-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             flex-wrap: wrap;
             gap: 10px;
         }
 
         .cdn-title {
-            font-size: 1.1rem;
-            font-weight: 600;
+            font-size: 1.08rem;
+            font-weight: 650;
             color: var(--neutral-ink);
             display: flex;
             align-items: center;
@@ -208,14 +377,48 @@
             color: var(--neutral-muted);
         }
 
+        .install-block + .install-block {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--neutral-line);
+        }
+
+        .install-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--neutral-ink);
+        }
+
+        .install-label .install-note {
+            font-weight: 400;
+            color: var(--neutral-muted);
+            font-size: 0.78rem;
+        }
+
+        .npm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .npm-grid .code-box {
+            margin-top: 0;
+        }
+
         .code-box {
             position: relative;
             background: var(--surface-raised);
             border: 1px solid var(--neutral-line);
-            border-radius: 8px;
-            padding: 14px 18px;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.86rem;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+            font-size: 0.84rem;
             color: var(--neutral-ink);
             display: flex;
             justify-content: space-between;
@@ -241,48 +444,20 @@
             flex-shrink: 0;
         }
 
-        .btn-copy {
-            background: var(--surface);
-            color: var(--neutral-ink);
-            border: 1px solid var(--neutral-line);
-            border-radius: 6px;
-            padding: 7px 15px;
-            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.82rem;
-            font-weight: 500;
-            line-height: 1.25;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-            flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .btn-copy:hover {
-            border-color: var(--neutral-muted);
-            color: var(--neutral-ink);
-        }
-
-        .btn-copy:active {
-            transform: scale(0.98);
-        }
-
+        .btn-copy,
         .btn-download,
         .btn-download:visited {
             background: var(--surface);
             color: var(--neutral-ink);
             border: 1px solid var(--neutral-line);
-            border-radius: 6px;
-            padding: 7px 15px;
+            border-radius: 7px;
+            padding: 7px 14px;
             font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 500;
             line-height: 1.25;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.2s var(--ease);
             white-space: nowrap;
             flex-shrink: 0;
             display: inline-flex;
@@ -292,82 +467,28 @@
             text-decoration: none;
         }
 
+        .btn-copy:hover,
         .btn-download:hover {
-            border-color: var(--neutral-muted);
-            color: var(--neutral-ink);
+            border-color: var(--blue);
+            color: var(--blue);
+            background: var(--surface-raised);
         }
 
+        .btn-copy:active,
         .btn-download:active {
             transform: scale(0.98);
         }
 
-        /* ================= Section Titles & Demo Labels ================= */
-        .section-title {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin: 45px 0 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--neutral-line);
-            color: var(--neutral-ink);
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .card-tip {
-            font-size: 0.85rem;
-            color: var(--neutral-muted);
-            margin-bottom: 20px;
-        }
-
-        /* Individual Demo Header */
-        .style-label {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            font-size: 0.92rem;
-            font-weight: 500;
-            color: var(--neutral-ink);
-            margin: 26px 0 10px;
-            padding: 8px 12px;
-            background: var(--surface);
-            border-left: 3px solid var(--neutral-muted);
-            border-radius: 0 6px 6px 0;
-        }
-
-        .style-label code {
-            font-size: 0.78rem;
-            color: var(--neutral-muted);
-            background: var(--surface-raised);
-            padding: 2px 8px;
-            border: 1px solid var(--neutral-line);
-            border-radius: 4px;
-            font-family: monospace;
-            flex-shrink: 0;
-        }
-
         /* ================= Interactive Code Generator ================= */
-        .generator-card {
-            background: var(--surface);
-            border: 1px solid var(--neutral-line);
-            border-radius: 12px;
-            padding: 24px;
-            margin: 40px 0;
-            transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
-        }
-
         .generator-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
-            margin-top: 16px;
+            margin-top: 14px;
         }
 
-        .form-side, .preview-box {
+        .form-side,
+        .preview-box {
             min-width: 0;
         }
 
@@ -383,11 +504,12 @@
             margin-bottom: 6px;
         }
 
-        .form-input, .form-select {
+        .form-input,
+        .form-select {
             width: 100%;
             background: var(--surface-raised);
             border: 1px solid var(--neutral-line);
-            border-radius: 6px;
+            border-radius: 7px;
             padding: 8px 12px;
             color: var(--neutral-ink);
             font-size: 0.85rem;
@@ -395,8 +517,9 @@
             transition: border-color 0.2s ease;
         }
 
-        .form-input:focus, .form-select:focus {
-            border-color: var(--neutral-muted);
+        .form-input:focus,
+        .form-select:focus {
+            border-color: var(--blue);
         }
 
         .form-select option {
@@ -404,12 +527,34 @@
             color: var(--neutral-ink);
         }
 
+        .checkbox-row {
+            display: flex;
+            gap: 18px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-label {
+            font-size: 0.85rem;
+            color: var(--neutral-ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .checkbox-label input {
+            accent-color: var(--blue);
+            width: 16px;
+            height: 16px;
+        }
+
         .preview-box {
             display: flex;
             flex-direction: column;
             background: var(--surface-raised);
             border: 1px solid var(--neutral-line);
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 14px;
             height: 100%;
         }
@@ -438,7 +583,7 @@
             gap: 2px;
             background: var(--surface);
             padding: 2px;
-            border-radius: 6px;
+            border-radius: 7px;
             border: 1px solid var(--neutral-line);
             max-width: 100%;
         }
@@ -447,13 +592,16 @@
             background: transparent;
             border: none;
             color: var(--neutral-muted);
-            padding: 4px 10px;
+            padding: 5px 10px;
             font-size: 0.76rem;
             font-weight: 500;
-            border-radius: 4px;
+            border-radius: 5px;
             cursor: pointer;
             transition: all 0.2s ease;
             white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
         .format-tab:hover {
@@ -463,13 +611,13 @@
         .format-tab.active {
             background: var(--surface-raised);
             color: var(--neutral-ink);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
         }
 
         .preview-code {
             flex: 1;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.82rem;
+            font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+            font-size: 0.8rem;
             color: var(--neutral-ink);
             white-space: pre-wrap;
             word-break: break-all;
@@ -477,12 +625,11 @@
             overflow-y: auto;
             background: var(--surface);
             padding: 12px 14px;
-            border-radius: 6px;
+            border-radius: 8px;
             border: 1px solid var(--neutral-line);
-            max-height: 460px;
+            max-height: 440px;
         }
 
-        /* Minimal Syntax Highlight Palette */
         .hl-comment { color: var(--neutral-faint); font-style: italic; }
         .hl-doctype { color: var(--neutral-muted); font-weight: 600; }
         .hl-tag { color: var(--blue); }
@@ -493,12 +640,35 @@
         .hl-val { color: var(--neutral-ink); }
 
         /* ================= API Reference Tables ================= */
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 650;
+            margin: 40px 0 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--neutral-line);
+            color: var(--neutral-ink);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .sub-heading {
+            font-size: 0.96rem;
+            font-weight: 600;
+            margin: 22px 0 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
         .doc-table-wrap {
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
-            margin-top: 14px;
+            margin-top: 10px;
             border: 1px solid var(--neutral-line);
-            border-radius: 8px;
+            border-radius: 10px;
             background: var(--surface-raised);
         }
 
@@ -510,9 +680,14 @@
             text-align: left;
         }
 
-        .doc-table th, .doc-table td {
+        .doc-table th,
+        .doc-table td {
             padding: 10px 14px;
             border-bottom: 1px solid var(--neutral-line);
+        }
+
+        .doc-table tr:last-child td {
+            border-bottom: none;
         }
 
         .doc-table th {
@@ -527,7 +702,7 @@
         }
 
         .doc-table code {
-            font-family: monospace;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             background: var(--surface);
             color: var(--neutral-ink);
             border: 1px solid var(--neutral-line);
@@ -537,10 +712,28 @@
             white-space: nowrap;
         }
 
+        .page-footer {
+            margin-top: 48px;
+            padding-top: 20px;
+            border-top: 1px solid var(--neutral-line);
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--neutral-muted);
+        }
+
+        .page-footer a {
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        .page-footer a:hover {
+            text-decoration: underline;
+        }
+
         /* Toast Notification */
         #toast {
             position: fixed;
-            bottom: max(30px, calc(env(safe-area-inset-bottom, 16px) + 14px));
+            bottom: max(28px, calc(env(safe-area-inset-bottom, 16px) + 14px));
             left: 50%;
             transform: translateX(-50%) translateY(80px);
             background: var(--neutral-ink);
@@ -549,7 +742,7 @@
             border-radius: 999px;
             font-size: 0.84rem;
             font-weight: 500;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
             opacity: 0;
             pointer-events: none;
             transition: all 0.25s var(--ease);
@@ -570,341 +763,205 @@
             opacity: 1;
         }
 
-        /* ================= Responsive Mobile Layout (@media max-width: 768px) ================= */
         @media (max-width: 768px) {
             body {
-                padding: 20px 12px calc(60px + env(safe-area-inset-bottom, 0px));
+                padding: 22px 12px calc(60px + env(safe-area-inset-bottom, 0px));
             }
-
             header {
-                margin-bottom: 24px;
+                margin-bottom: 28px;
             }
-
-            .subtitle {
-                font-size: 0.85rem;
-                margin-bottom: 12px;
+            .card {
+                padding: 18px 14px;
+                border-radius: 12px;
             }
-
-            .badge-bar {
-                gap: 5px;
-                margin-bottom: 16px;
+            .stage {
+                padding: 14px 10px;
             }
-
-            .badge {
-                padding: 3px 8px;
-                font-size: 0.72rem;
+            .npm-grid,
+            .generator-grid {
+                grid-template-columns: 1fr;
             }
-
-            .cdn-card {
-                padding: 16px;
-                border-radius: 10px;
-                margin-bottom: 24px;
-            }
-
-            .cdn-title {
-                font-size: 0.98rem;
-            }
-
             .code-box {
                 flex-direction: column;
                 align-items: stretch;
-                padding: 10px;
-                gap: 10px;
                 font-size: 0.78rem;
             }
-
             .cdn-actions {
                 width: 100%;
                 display: grid;
                 grid-template-columns: 1fr 1fr;
-                gap: 8px;
             }
-
-            .cdn-actions .btn-copy,
-            .cdn-actions .btn-download {
-                width: 100%;
-                padding: 8px 10px;
-                font-size: 0.78rem;
-            }
-
-            .section-title {
-                font-size: 1.1rem;
-                margin: 28px 0 8px;
-            }
-
-            .card-tip {
-                font-size: 0.8rem;
-                margin-bottom: 14px;
-            }
-
-            .style-label {
-                font-size: 0.84rem;
-                margin: 18px 0 6px;
-                padding: 6px 10px;
-            }
-
-            .generator-card {
-                padding: 16px;
-                border-radius: 10px;
-                margin: 24px 0;
-            }
-
-            .generator-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-
-            .form-input, .form-select {
+            .form-input,
+            .form-select {
                 font-size: 16px;
-                padding: 8px 10px;
             }
-
-            .preview-box {
-                padding: 10px;
-            }
-
             .preview-header {
                 flex-direction: column;
                 align-items: stretch;
-                gap: 8px;
             }
-
-            .format-tabs {
-                display: grid;
-                grid-template-columns: 1.2fr 1fr;
-                width: 100%;
-            }
-
-            .format-tab {
-                padding: 6px 5px;
-                font-size: 0.72rem;
-            }
-
-            .preview-actions {
-                width: 100%;
-                display: grid;
-                grid-template-columns: 1fr 1.2fr;
-                gap: 8px;
-            }
-
-            .preview-actions .btn-copy {
-                width: 100%;
-                padding: 8px 10px;
-                font-size: 0.78rem;
-            }
-
-            .preview-code {
-                font-size: 0.76rem;
-                padding: 10px;
-                max-height: 300px;
-            }
-
-            .doc-table th, .doc-table td {
-                padding: 8px 10px;
-                font-size: 0.8rem;
-            }
-        }
-
-        @media (max-width: 380px) {
-            .cdn-actions,
             .format-tabs,
             .preview-actions {
-                grid-template-columns: 1fr;
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+            .preview-code {
+                max-height: 300px;
+                font-size: 0.76rem;
             }
         }
-</style>
+    </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- Header Intro -->
+    <!-- Hero Header & Interactive Theme Dock -->
     <header>
-        <div class="header-eyebrow">COMP / TUKUAI-UI</div>
-        <h1>TuKuai UI Media Components</h1>
-        <p class="subtitle">Lightweight media Web Components built on native Custom Elements — zero dependencies, Shadow DOM isolated styles, ready out of the box.</p>
-        <div class="badge-bar">
-            <span class="badge">Single-File CDN Import</span>
-            <span class="badge">Shadow DOM Isolated</span>
-            <span class="badge">Classic APlayer UX</span>
-            <span class="badge">5 Luminous Themes</span>
+        <div class="header-eyebrow">COMP / TUKUAI-UI · v1.0.0</div>
+        <h1>TuKuai-UI Media Components</h1>
+        <p class="subtitle">Drop in a single CDN script or install via npm to embed frosted-glass Audio & Video Web Components anywhere. Switch palettes below to preview all 5 built-in themes live.</p>
+
+        <div class="repo-links">
+            <a class="repo-link" href="https://www.npmjs.com/package/tukuai-ui" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></svg>
+                npm · tukuai-ui
+            </a>
+            <a class="repo-link" href="https://github.com/GallantTarry/tukuai-ui" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.03 11.03 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                GitHub · GallantTarry/tukuai-ui
+            </a>
+            <a class="repo-link" href="https://github.com/GallantTarry/tukuai-ui/releases" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                Releases · v1.0.0
+            </a>
+        </div>
+
+        <div class="theme-dock" id="themeDock" role="group" aria-label="Component theme switcher">
+            <button class="theme-pill active" data-theme="dark" type="button">
+                <span class="swatch swatch-dark"></span>Dark
+            </button>
+            <button class="theme-pill" data-theme="light" type="button">
+                <span class="swatch swatch-light"></span>Light
+            </button>
+            <button class="theme-pill" data-theme="sunset" type="button">
+                <span class="swatch swatch-sunset"></span>Sunset
+            </button>
+            <button class="theme-pill" data-theme="ocean" type="button">
+                <span class="swatch swatch-ocean"></span>Ocean
+            </button>
+            <button class="theme-pill" data-theme="neon" type="button">
+                <span class="swatch swatch-neon"></span>Neon
+            </button>
         </div>
     </header>
 
-    <!-- ================= Global CDN Quick Start ================= -->
-    <section class="cdn-card">
-        <div class="cdn-header">
-            <div class="cdn-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                Global CDN Import (1 Line Only)
+    <!-- ================= Audio Player Live Showcase ================= -->
+    <section class="card" id="audio-demo">
+        <div class="card-head">
+            <div>
+                <div class="title-row">
+                    <h2 class="card-title">Audio Player</h2>
+                    <code class="tag-chip" data-tag="tukuai-audio"></code>
+                </div>
+                <p class="card-desc">Plays a built-in synthesized ambient chord track with zero local assets. Hover the speaker icon for the vertical volume slider, or load any local audio file.</p>
             </div>
-            <span class="cdn-subtip">No extra CSS file required — all component styles are self-contained</span>
+            <div>
+                <input type="file" id="localAudioInput" class="hidden-input" accept="audio/*" />
+                <button class="btn-copy" id="pickAudioBtn" type="button">Load Local Audio</button>
+            </div>
         </div>
 
-        <div class="code-box">
-            <pre id="cdn-url-code"><span class="hl-tag">&lt;script</span> <span class="hl-attr">src</span>=<span class="hl-str">"https://cdn.jsdelivr.net/gh/GallantTarry/tukuai-studio@v1.0.0/tukuai-ui.min.js"</span><span class="hl-tag">&gt;&lt;/script&gt;</span></pre>
-            <div class="cdn-actions">
-                <button class="btn-copy" onclick="copyCdnScript()">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                    Copy CDN Tag
-                </button>
-                <a href="../assets/tukuai-ui.min.js" download="tukuai-ui.min.js" class="btn-download">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    Download JS
-                </a>
+        <div class="stage" id="audioStage"></div>
+        <div class="code-bar">
+            <code id="audioSnippet"></code>
+            <button class="btn-copy" type="button" data-copy="audio">Copy</button>
+        </div>
+    </section>
+
+    <!-- ================= Video Player Live Showcase ================= -->
+    <section class="card" id="video-demo">
+        <div class="card-head">
+            <div>
+                <div class="title-row">
+                    <h2 class="card-title">Video Player</h2>
+                    <code class="tag-chip" data-tag="tukuai-player"></code>
+                </div>
+                <p class="card-desc">Ambient bottom glow, 2.5s auto-hiding controls, double-click fullscreen, and one-click Canvas PNG frame capture. Generates a CORS-free 720p demo clip directly in browser.</p>
+            </div>
+            <div>
+                <input type="file" id="localVideoInput" class="hidden-input" accept="video/*" />
+                <button class="btn-copy" id="pickVideoBtn" type="button">Load Local Video</button>
+            </div>
+        </div>
+
+        <div class="stage" id="videoStage">
+            <div class="video-status">
+                <div class="spinner"></div>
+                <span>Generating local 720p demo clip...</span>
+            </div>
+        </div>
+        <div class="code-bar">
+            <code id="videoSnippet"></code>
+            <button class="btn-copy" type="button" data-copy="video">Copy</button>
+        </div>
+    </section>
+
+    <!-- ================= Quick Start (CDN & npm) ================= -->
+    <section class="card">
+        <div class="cdn-header">
+            <div class="cdn-title">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                Quick Start (CDN & npm)
+            </div>
+            <span class="cdn-subtip">Zero dependencies — all component styles are self-contained</span>
+        </div>
+
+        <div class="install-block">
+            <div class="install-label">
+                <span>Browser CDN (1 Line, Zero Build)</span>
+                <span class="install-note">jsDelivr · auto-tracks 1.x updates</span>
+            </div>
+            <div class="code-box">
+                <pre id="cdn-url-code"></pre>
+                <div class="cdn-actions">
+                    <button class="btn-copy" type="button" onclick="copyCdnScript()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        Copy CDN Tag
+                    </button>
+                    <a href="https://github.com/GallantTarry/tukuai-ui/releases/latest/download/tukuai-ui.min.js" download="tukuai-ui.min.js" target="_blank" rel="noopener noreferrer" class="btn-download">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download Release JS
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="install-block">
+            <div class="install-label">
+                <span>npm Package (Vite / React / Vue / Next.js / TypeScript)</span>
+                <span class="install-note">Includes built-in <code>tukuai-ui.d.ts</code> type definitions</span>
+            </div>
+            <div class="npm-grid">
+                <div class="code-box">
+                    <pre>npm install tukuai-ui</pre>
+                    <button class="btn-copy" type="button" onclick="copyNpmInstall()">Copy</button>
+                </div>
+                <div class="code-box">
+                    <pre><span class="hl-tag">import</span> <span class="hl-str">'tukuai-ui'</span>;</pre>
+                    <button class="btn-copy" type="button" onclick="copyNpmImport()">Copy</button>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- ================= Audio Player Showcase (5 Themes) ================= -->
-    <div class="section-title">
-        <span>Audio Player Theme Showcase (TuKuai-Audio)</span>
-        <span style="font-size:0.82rem; color:#10b981; font-weight:normal;">5 curated themes with online preview tracks</span>
-    </div>
-    <p class="card-tip">Click album art to play/pause, hover or tap the speaker icon for the vertical volume slider, toggle loop, or drag the seek bar:</p>
-
-    <!-- Mode 1: Sunset -->
-    <div class="style-label" style="border-left-color:#f59e0b;">
-        <span>Sunset Amber (Sunset Mode)</span>
-        <code>mode="sunset"</code>
-    </div>
-    <tukuai-audio
-            url="media/audio/Yellow.mp3"
-            name="Yellow"
-            artist="Coldplay"
-            cover="imgs/cover_sunset.jpg"
-            mode="sunset"
-            loop>
-    </tukuai-audio>
-
-    <!-- Mode 2: Cyberpunk -->
-    <div class="style-label" style="border-left-color:#d946ef;">
-        <span>Cyberpunk Neon (Cyberpunk Mode)</span>
-        <code>mode="cyberpunk"</code>
-    </div>
-    <tukuai-audio
-            url="media/audio/Fade.mp3"
-            name="Fade"
-            artist="Alan Walker"
-            cover="imgs/cover_cyberpunk.jpg"
-            mode="cyberpunk">
-    </tukuai-audio>
-
-    <!-- Mode 3: Ocean -->
-    <div class="style-label" style="border-left-color:#38bdf8;">
-        <span>Deep Ocean (Ocean Mode)</span>
-        <code>mode="ocean"</code>
-    </div>
-    <tukuai-audio
-            url="media/audio/Rain.mp3"
-            name="Rain"
-            artist="Ryuichi Sakamoto"
-            cover="imgs/cover_ocean.jpg"
-            mode="ocean">
-    </tukuai-audio>
-
-    <!-- Mode 4: Dark -->
-    <div class="style-label" style="border-left-color:#10b981;">
-        <span>Obsidian Dark (Dark Mode)</span>
-        <code>mode="dark"</code>
-    </div>
-    <tukuai-audio
-            url="media/audio/Dreams.mp3"
-            name="Dreams"
-            artist="The Cranberries"
-            cover="imgs/cover_dark.jpg"
-            mode="dark">
-    </tukuai-audio>
-
-    <!-- Mode 5: Light -->
-    <div class="style-label" style="border-left-color:#ec4899;">
-        <span>Minimal Light (Light Mode)</span>
-        <code>mode="light"</code>
-    </div>
-    <tukuai-audio
-            url="media/audio/BlowinInTheWind.mp3"
-            name="Blowin' in the Wind"
-            artist="Bob Dylan"
-            cover="imgs/cover_light.jpg"
-            mode="light">
-    </tukuai-audio>
-
-
-    <!-- ================= Video Player Showcase (5 Themes) ================= -->
-    <div class="section-title">
-        <span>Video Player Theme Showcase (TuKuai-Player)</span>
-        <span style="font-size:0.82rem; color:#06b6d4; font-weight:normal;">5 curated themes with 16:9 widescreen demo clips</span>
-    </div>
-    <p class="card-tip">Features a glowing center play button, 2.5s auto-hide control bar, one-click lossless PNG frame capture, and double-click fullscreen:</p>
-
-    <!-- Video 1: Cyberpunk -->
-    <div class="style-label" style="border-left-color:#d946ef;">
-        <span>Cyberpunk Neon (Cyberpunk Mode)</span>
-        <code>mode="cyberpunk"</code>
-    </div>
-    <tukuai-player
-            url="media/video/BigBuckBunny.mp4"
-            title="Big Buck Bunny"
-            pic="imgs/video_cyberpunk.jpg"
-            mode="cyberpunk">
-    </tukuai-player>
-
-    <!-- Video 2: Dark -->
-    <div class="style-label" style="border-left-color:#10b981;">
-        <span>Obsidian Dark (Dark Mode)</span>
-        <code>mode="dark"</code>
-    </div>
-    <tukuai-player
-            url="media/video/MidnightRiver.mp4"
-            title="Rust Cargo Compilation"
-            pic="imgs/video_dark.jpg"
-            mode="dark">
-    </tukuai-player>
-
-    <!-- Video 3: Sunset -->
-    <div class="style-label" style="border-left-color:#f59e0b;">
-        <span>Sunset Amber (Sunset Mode)</span>
-        <code>mode="sunset"</code>
-    </div>
-    <tukuai-player
-            url="media/video/SunshineBloom.mp4"
-            title="Sunshine Bloom"
-            pic="imgs/video_sunset.jpg"
-            mode="sunset">
-    </tukuai-player>
-
-    <!-- Video 4: Ocean -->
-    <div class="style-label" style="border-left-color:#38bdf8;">
-        <span>Deep Ocean (Ocean Mode)</span>
-        <code>mode="ocean"</code>
-    </div>
-    <tukuai-player
-            url="media/video/OceansDeep.mp4"
-            title="Oceans Deep"
-            pic="imgs/video_ocean.jpg"
-            mode="ocean">
-    </tukuai-player>
-
-    <!-- Video 5: Light -->
-    <div class="style-label" style="border-left-color:#ec4899;">
-        <span>Minimal Light (Light Mode)</span>
-        <code>mode="light"</code>
-    </div>
-    <tukuai-player
-            url="media/video/EchoHereWeAre.mp4"
-            title="Echo Here We Are"
-            pic="imgs/video_light.jpg"
-            mode="light">
-    </tukuai-player>
-
-
     <!-- ================= Interactive Code Generator ================= -->
-    <section class="generator-card">
+    <section class="card">
         <div class="cdn-header">
             <div class="cdn-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                Visual Code Generator (Copy &amp; Run)
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                Visual Code Generator (Copy & Run)
             </div>
-            <span style="font-size:0.82rem; color:#facc15;">Pre-filled with direct online media URLs — paste into any HTML file to run immediately</span>
+            <span class="cdn-subtip">Generates ready-to-run HTML backed by the official CDN release</span>
         </div>
 
         <div class="generator-grid">
@@ -912,51 +969,54 @@
                 <div class="form-group">
                     <label class="form-label">Component Type</label>
                     <select class="form-select" id="gen-type" onchange="onTypeChange()">
-                        <option value="audio">Audio Player &lt;tukuai-audio&gt;</option>
-                        <option value="player">Video Player &lt;tukuai-player&gt;</option>
+                        <option value="audio" id="opt-audio">Audio Player</option>
+                        <option value="player" id="opt-player">Video Player</option>
                     </select>
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Media Source URL (url)</label>
-                    <input type="text" class="form-input" id="gen-url" value="https://music.163.com/song/media/outer/url?id=1436709403.mp3" oninput="renderGenCode()">
+                    <input type="text" class="form-input" id="gen-url" value="https://example.com/music.mp3" oninput="renderGenCode()">
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" id="label-name">Track Name / Title (name / title)</label>
-                    <input type="text" class="form-input" id="gen-name" value="Summer Wind" oninput="renderGenCode()">
+                    <label class="form-label" id="label-name">Track Name (name)</label>
+                    <input type="text" class="form-input" id="gen-name" value="For River" oninput="renderGenCode()">
                 </div>
 
                 <div class="form-group" id="group-artist">
                     <label class="form-label">Artist / Subtitle (artist)</label>
-                    <input type="text" class="form-input" id="gen-artist" value="HuoYang" oninput="renderGenCode()">
+                    <input type="text" class="form-input" id="gen-artist" value="Kan Gao" oninput="renderGenCode()">
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" id="label-cover">Cover / Poster URL (cover / pic)</label>
-                    <input type="text" class="form-input" id="gen-cover" value="https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=600&h=600&fit=crop&q=80" oninput="renderGenCode()">
-                    <div id="cover-format-tip" style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">
-                        Supported: <code>.jpg</code>, <code>.png</code>, <code>.webp</code>, <code>.svg</code>, <code>.gif</code> · Recommended <strong>1:1 square</strong> aspect ratio
+                    <label class="form-label" id="label-cover">Album Cover (cover)</label>
+                    <input type="text" class="form-input" id="gen-cover" value="https://example.com/cover.jpg" oninput="renderGenCode()">
+                    <div id="cover-format-tip" style="font-size:0.75rem; color:var(--neutral-muted); margin-top:4px;">
+                        Supported: <code>.jpg</code>, <code>.png</code>, <code>.webp</code>, <code>.svg</code> · Recommended <strong>1:1 square</strong> aspect ratio
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Theme Mode (mode)</label>
-                    <select class="form-select" id="gen-mode" onchange="renderGenCode()">
-                        <option value="sunset">sunset (Sunset Amber)</option>
-                        <option value="cyberpunk">cyberpunk (Cyberpunk Neon)</option>
-                        <option value="ocean">ocean (Deep Ocean)</option>
+                    <label class="form-label">Theme Palette (theme)</label>
+                    <select class="form-select" id="gen-theme" onchange="onGenThemeChange()">
                         <option value="dark">dark (Obsidian Dark)</option>
                         <option value="light">light (Minimal Light)</option>
+                        <option value="sunset">sunset (Sunset Amber)</option>
+                        <option value="ocean">ocean (Deep Ocean)</option>
+                        <option value="neon">neon (Midnight Neon)</option>
                     </select>
                 </div>
 
-                <div style="display:flex; gap:18px; margin-top:12px; flex-wrap:wrap;">
-                    <label style="font-size:0.86rem; color:#d4d4d8; display:flex; align-items:center; gap:6px; cursor:pointer;">
-                        <input type="checkbox" id="gen-loop" onchange="renderGenCode()" style="accent-color:#facc15; width:16px; height:16px;" checked> Loop Playback (loop)
+                <div class="checkbox-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="gen-loop" onchange="renderGenCode()" checked> Loop (loop)
                     </label>
-                    <label style="font-size:0.86rem; color:#d4d4d8; display:flex; align-items:center; gap:6px; cursor:pointer;">
-                        <input type="checkbox" id="gen-autoplay" onchange="renderGenCode()" style="accent-color:#facc15; width:16px; height:16px;"> Autoplay (autoplay)
+                    <label class="checkbox-label" id="wrap-autoplay" style="display:none;">
+                        <input type="checkbox" id="gen-autoplay" onchange="renderGenCode()"> Autoplay (autoplay)
+                    </label>
+                    <label class="checkbox-label" id="wrap-muted" style="display:none;">
+                        <input type="checkbox" id="gen-muted" onchange="renderGenCode()"> Muted (muted)
                     </label>
                 </div>
             </div>
@@ -964,22 +1024,12 @@
             <div class="preview-box">
                 <div class="preview-header">
                     <div class="format-tabs" role="tablist">
-                        <button type="button" class="format-tab active" id="tab-format-full" onclick="setExportFormat('full')">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                            Full Standalone HTML
-                        </button>
-                        <button type="button" class="format-tab" id="tab-format-snippet" onclick="setExportFormat('snippet')">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                            Tag Snippet Only
-                        </button>
+                        <button type="button" class="format-tab active" id="tab-format-full" onclick="setExportFormat('full')">Full Standalone HTML</button>
+                        <button type="button" class="format-tab" id="tab-format-snippet" onclick="setExportFormat('snippet')">Tag Snippet Only</button>
                     </div>
                     <div class="preview-actions">
-                        <button class="btn-copy" onclick="resetGenDefaults()" style="background:rgba(255,255,255,0.06); color:#cbd5e1; border-color:rgba(255,255,255,0.15);">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-                            Reset Defaults
-                        </button>
-                        <button class="btn-copy" id="btn-copy-code" onclick="copyGeneratedCode()">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <button class="btn-copy" type="button" onclick="resetGenDefaults()">Reset</button>
+                        <button class="btn-copy" type="button" id="btn-copy-code" onclick="copyGeneratedCode()">
                             <span id="btn-copy-text">Copy Full HTML</span>
                         </button>
                     </div>
@@ -989,20 +1039,22 @@
         </div>
     </section>
 
-
     <!-- ================= API Attributes Reference ================= -->
     <div class="section-title">
         <span>Complete API Attribute Reference</span>
-        <span style="font-size:0.78rem; color:#94a3b8; font-weight:normal;">Scroll tables horizontally on mobile</span>
+        <span style="font-size:0.78rem; color:var(--neutral-muted); font-weight:normal;">All attributes update reactively via setAttribute()</span>
     </div>
 
-    <h3 style="font-size:1rem; margin:16px 0 8px; color:#facc15;">&lt;tukuai-audio&gt; Attributes</h3>
+    <h3 class="sub-heading">
+        <code class="tag-chip" data-tag="tukuai-audio"></code>
+        <span>Attributes</span>
+    </h3>
     <div class="doc-table-wrap">
         <table class="doc-table">
             <thead>
             <tr>
                 <th>Attribute</th>
-                <th>Type</th>
+                <th>Alias</th>
                 <th>Default</th>
                 <th>Description</th>
             </tr>
@@ -1010,57 +1062,54 @@
             <tbody>
             <tr>
                 <td><code>url</code></td>
-                <td>String</td>
-                <td>-</td>
-                <td>Audio source URL (supports mp3, ogg, wav, aac, m4a, and CDN direct links)</td>
+                <td><code>src</code></td>
+                <td><code>""</code></td>
+                <td>Audio source URL (supports mp3, flac, ogg, wav, aac, m4a, and CDN direct links)</td>
             </tr>
             <tr>
                 <td><code>name</code></td>
-                <td>String</td>
-                <td>"Unknown Audio"</td>
+                <td><code>title</code></td>
+                <td><code>"Unknown Audio"</code></td>
                 <td>Primary track title</td>
             </tr>
             <tr>
                 <td><code>artist</code></td>
-                <td>String</td>
-                <td>-</td>
+                <td><code>author</code></td>
+                <td><code>""</code></td>
                 <td>Artist or creator name</td>
             </tr>
             <tr>
                 <td><code>cover</code></td>
-                <td>String</td>
-                <td>Disc Placeholder</td>
-                <td>Album cover image URL (<code>.jpg</code>, <code>.png</code>, <code>.webp</code>, <code>.svg</code>, <code>.gif</code>; <strong>1:1 square</strong> e.g. 600x600 recommended)</td>
+                <td><code>pic</code></td>
+                <td>Built-in SVG</td>
+                <td>Square album cover image URL (1:1 recommended)</td>
             </tr>
             <tr>
+                <td><code>theme</code></td>
                 <td><code>mode</code></td>
-                <td>String</td>
-                <td>"dark"</td>
-                <td>Theme: <code>sunset</code>, <code>cyberpunk</code>, <code>ocean</code>, <code>dark</code>, <code>light</code></td>
+                <td><code>"dark"</code></td>
+                <td>Theme palette: <code>dark</code>, <code>light</code>, <code>sunset</code>, <code>ocean</code>, <code>neon</code></td>
             </tr>
             <tr>
                 <td><code>loop</code></td>
-                <td>Boolean</td>
-                <td>false</td>
+                <td>—</td>
+                <td><code>false</code></td>
                 <td>Enable single-track loop playback</td>
-            </tr>
-            <tr>
-                <td><code>autoplay</code></td>
-                <td>Boolean</td>
-                <td>false</td>
-                <td>Attempt automatic playback (subject to browser autoplay policies)</td>
             </tr>
             </tbody>
         </table>
     </div>
 
-    <h3 style="font-size:1rem; margin:28px 0 8px; color:#06b6d4;">&lt;tukuai-player&gt; Attributes</h3>
+    <h3 class="sub-heading">
+        <code class="tag-chip" data-tag="tukuai-player"></code>
+        <span>Attributes</span>
+    </h3>
     <div class="doc-table-wrap">
         <table class="doc-table">
             <thead>
             <tr>
                 <th>Attribute</th>
-                <th>Type</th>
+                <th>Alias</th>
                 <th>Default</th>
                 <th>Description</th>
             </tr>
@@ -1068,56 +1117,491 @@
             <tbody>
             <tr>
                 <td><code>url</code></td>
-                <td>String</td>
-                <td>-</td>
+                <td><code>src</code></td>
+                <td><code>""</code></td>
                 <td>Video source URL (supports HTML5 mp4, webm, and CDN direct links)</td>
             </tr>
             <tr>
                 <td><code>title</code></td>
-                <td>String</td>
-                <td>"TuKuai Video"</td>
-                <td>Video title (also used in captured frame PNG filename)</td>
+                <td>—</td>
+                <td><code>"TuKuai Video"</code></td>
+                <td>Video title (used as filename prefix when capturing a PNG frame)</td>
             </tr>
             <tr>
                 <td><code>pic</code></td>
-                <td>String</td>
-                <td>-</td>
-                <td>Poster image shown before playback (<code>.jpg</code>, <code>.png</code>, <code>.webp</code>, <code>.avif</code>; <strong>16:9 widescreen</strong> e.g. 1280x720 recommended)</td>
+                <td><code>poster</code></td>
+                <td><code>""</code></td>
+                <td>Poster preview image shown before playback (16:9 widescreen recommended)</td>
             </tr>
             <tr>
+                <td><code>theme</code></td>
                 <td><code>mode</code></td>
-                <td>String</td>
-                <td>"dark"</td>
-                <td>Theme: <code>cyberpunk</code>, <code>dark</code>, <code>sunset</code>, <code>ocean</code>, <code>light</code></td>
+                <td><code>"dark"</code></td>
+                <td>Theme palette: <code>dark</code>, <code>light</code>, <code>sunset</code>, <code>ocean</code>, <code>neon</code></td>
             </tr>
             <tr>
                 <td><code>loop</code></td>
-                <td>Boolean</td>
-                <td>false</td>
+                <td>—</td>
+                <td><code>false</code></td>
                 <td>Enable video loop playback</td>
             </tr>
             <tr>
                 <td><code>autoplay</code></td>
-                <td>Boolean</td>
-                <td>false</td>
-                <td>Attempt automatic playback</td>
+                <td>—</td>
+                <td><code>false</code></td>
+                <td>Attempt automatic playback (pair with <code>muted</code> for browser policies)</td>
+            </tr>
+            <tr>
+                <td><code>muted</code></td>
+                <td>—</td>
+                <td><code>false</code></td>
+                <td>Start video muted</td>
+            </tr>
+            <tr>
+                <td><code>crossorigin</code></td>
+                <td>—</td>
+                <td><code>"anonymous"</code></td>
+                <td>CORS mode for frame capture; set <code>"none"</code> to disable (auto-falls back on CORS error)</td>
             </tr>
             </tbody>
         </table>
     </div>
 
+    <footer class="page-footer">
+        MIT License © 2026 TuKuai ·
+        <a href="https://www.npmjs.com/package/tukuai-ui" target="_blank" rel="noopener noreferrer">npm</a> ·
+        <a href="https://github.com/GallantTarry/tukuai-ui" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://github.com/GallantTarry/tukuai-ui/releases" target="_blank" rel="noopener noreferrer">v1.0.0</a>
+    </footer>
 </div>
 
 <!-- Toast Notification -->
 <div id="toast">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
     <span id="toast-text">Copied!</span>
 </div>
 
 <script>
-    // 1. Code Generator Logic
+    const CDN_URL = 'https://cdn.jsdelivr.net/npm/tukuai-ui@1/tukuai-ui.min.js';
+    const LT = String.fromCharCode(60);
+    const GT = String.fromCharCode(62);
+    const AMP = String.fromCharCode(38);
+    const ENT_AMP = AMP + 'amp;';
+    const ENT_LT = AMP + 'lt;';
+    const ENT_GT = AMP + 'gt;';
+    const ENT_QUOT = AMP + 'quot;';
+
+    // Safely populate tag badges & select labels without risk of HTML entity unescaping
+    document.querySelectorAll('[data-tag]').forEach((el) => {
+        el.textContent = LT + el.dataset.tag + GT;
+    });
+    document.getElementById('opt-audio').textContent = 'Audio Player ' + LT + 'tukuai-audio' + GT;
+    document.getElementById('opt-player').textContent = 'Video Player ' + LT + 'tukuai-player' + GT;
+
+    // 1. Offline Synthesized Media Helpers (Zero External / Built-in Asset Files)
+    function createAmbientWavUrl() {
+        const sampleRate = 22050;
+        const duration = 12;
+        const numSamples = sampleRate * duration;
+        const buffer = new ArrayBuffer(44 + numSamples * 2);
+        const view = new DataView(buffer);
+
+        const writeStr = (offset, str) => {
+            for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        };
+
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + numSamples * 2, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, numSamples * 2, true);
+
+        const chords = [
+            [261.63, 329.63, 392.0, 493.88, 587.33],
+            [220.0, 261.63, 329.63, 392.0, 493.88],
+            [174.61, 220.0, 261.63, 329.63, 392.0],
+            [196.0, 246.94, 293.66, 329.63, 392.0]
+        ];
+
+        for (let i = 0; i < numSamples; i++) {
+            const t = i / sampleRate;
+            const chordIdx = Math.min(3, Math.floor(t / 3));
+            const localT = t % 3;
+            const freqs = chords[chordIdx];
+            let sample = 0;
+
+            for (let n = 0; n < freqs.length; n++) {
+                const noteStart = n * 0.14;
+                if (localT >= noteStart) {
+                    const nt = localT - noteStart;
+                    const env = Math.min(1, nt / 0.04) * Math.exp(-nt * 1.12);
+                    const f = freqs[n];
+                    sample += (Math.sin(2 * Math.PI * f * nt) + 0.2 * Math.sin(2 * Math.PI * f * 2 * nt)) * env;
+                }
+            }
+
+            const fade = Math.min(1, t / 0.15) * Math.min(1, (duration - t) / 0.4);
+            const clipped = Math.max(-1, Math.min(1, sample * 0.13 * fade));
+            view.setInt16(44 + i * 2, clipped * 32767, true);
+        }
+
+        return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+    }
+
+    function createDemoVideoUrl() {
+        return new Promise((resolve) => {
+            if (typeof MediaRecorder === 'undefined' || !HTMLCanvasElement.prototype.captureStream) {
+                resolve('');
+                return;
+            }
+
+            const candidates = [
+                'video/mp4;codecs=avc1.42E01E',
+                'video/mp4',
+                'video/webm;codecs=vp9',
+                'video/webm;codecs=vp8',
+                'video/webm'
+            ];
+            const mimeType = candidates.find((t) => MediaRecorder.isTypeSupported(t)) || '';
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 960;
+            canvas.height = 540;
+            const ctx = canvas.getContext('2d');
+            const stream = canvas.captureStream(30);
+
+            let recorder;
+            try {
+                recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+            } catch {
+                resolve('');
+                return;
+            }
+
+            const chunks = [];
+            recorder.ondataavailable = (e) => {
+                if (e.data && e.data.size > 0) chunks.push(e.data);
+            };
+            recorder.onstop = () => {
+                const type = (chunks[0] && chunks[0].type) || mimeType || 'video/webm';
+                resolve(URL.createObjectURL(new Blob(chunks, { type })));
+            };
+
+            const durationMs = 5000;
+            const start = performance.now();
+
+            function drawFrame(now) {
+                const elapsed = now - start;
+                const p = Math.min(1, elapsed / durationMs);
+                const t = p * Math.PI * 2;
+
+                const bg = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                bg.addColorStop(0, '#070b14');
+                bg.addColorStop(0.5, '#0d1526');
+                bg.addColorStop(1, '#100a1e');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                const orb1 = ctx.createRadialGradient(
+                    280 + Math.cos(t) * 140, 200 + Math.sin(t) * 70, 10,
+                    280 + Math.cos(t) * 140, 200 + Math.sin(t) * 70, 260
+                );
+                orb1.addColorStop(0, 'rgba(16, 185, 129, 0.55)');
+                orb1.addColorStop(1, 'rgba(16, 185, 129, 0)');
+                ctx.fillStyle = orb1;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                const orb2 = ctx.createRadialGradient(
+                    680 + Math.sin(t) * 140, 320 + Math.cos(t) * 80, 10,
+                    680 + Math.sin(t) * 140, 320 + Math.cos(t) * 80, 280
+                );
+                orb2.addColorStop(0, 'rgba(59, 130, 246, 0.52)');
+                orb2.addColorStop(1, 'rgba(59, 130, 246, 0)');
+                ctx.fillStyle = orb2;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                const orb3 = ctx.createRadialGradient(
+                    480 + Math.cos(t * 2) * 110, 420 + Math.sin(t) * 50, 10,
+                    480 + Math.cos(t * 2) * 110, 420 + Math.sin(t) * 50, 220
+                );
+                orb3.addColorStop(0, 'rgba(217, 70, 239, 0.36)');
+                orb3.addColorStop(1, 'rgba(217, 70, 239, 0)');
+                ctx.fillStyle = orb3;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                const waveGrad = ctx.createLinearGradient(120, 0, 840, 0);
+                waveGrad.addColorStop(0, '#10b981');
+                waveGrad.addColorStop(0.5, '#06b6d4');
+                waveGrad.addColorStop(1, '#8b5cf6');
+
+                for (let w = 0; w < 3; w++) {
+                    ctx.beginPath();
+                    for (let x = 0; x <= canvas.width; x += 12) {
+                        const y =
+                            350 +
+                            Math.sin(x * 0.008 + t * (1 + w * 0.5) + w) * (24 - w * 5) +
+                            Math.cos(x * 0.015 - t) * 10;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.strokeStyle = waveGrad;
+                    ctx.globalAlpha = 0.75 - w * 0.22;
+                    ctx.lineWidth = 3 - w * 0.7;
+                    ctx.stroke();
+                }
+                ctx.globalAlpha = 1;
+
+                ctx.fillStyle = '#f8fafc';
+                ctx.font = '800 50px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('TuKuai-UI Player', canvas.width / 2, 220);
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+                ctx.fillText('Glassmorphic Native Web Component · Try the Camera Screenshot Button', canvas.width / 2, 262);
+
+                const secText = (elapsed / 1000).toFixed(2).padStart(5, '0') + 's / 05.00s';
+                ctx.fillStyle = '#38bdf8';
+                ctx.font = '600 16px ui-monospace, SFMono-Regular, monospace';
+                ctx.fillText('FRAME TIMECODE  ' + secText, canvas.width / 2, 468);
+
+                if (elapsed < durationMs) {
+                    requestAnimationFrame(drawFrame);
+                } else if (recorder.state !== 'inactive') {
+                    recorder.stop();
+                }
+            }
+
+            recorder.start();
+            requestAnimationFrame(drawFrame);
+        });
+    }
+
+    function makeCoverSvg(c1, c2, c3, glyph) {
+        const svg =
+            LT + 'svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"' + GT +
+            LT + 'defs' + GT +
+            LT + 'linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"' + GT +
+            LT + 'stop offset="0%" stop-color="' + c1 + '"/' + GT +
+            LT + 'stop offset="55%" stop-color="' + c2 + '"/' + GT +
+            LT + 'stop offset="100%" stop-color="' + c3 + '"/' + GT +
+            LT + '/linearGradient' + GT +
+            LT + '/defs' + GT +
+            LT + 'rect width="240" height="240" fill="url(#g)"/' + GT +
+            LT + 'circle cx="192" cy="50" r="64" fill="#ffffff" fill-opacity="0.16"/' + GT +
+            LT + 'circle cx="48" cy="198" r="76" fill="#000000" fill-opacity="0.18"/' + GT +
+            LT + 'text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" fill-opacity="0.92" font-family="sans-serif" font-size="68" font-weight="700"' + GT +
+            glyph +
+            LT + '/text' + GT +
+            LT + '/svg' + GT;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function makePosterSvg() {
+        const svg =
+            LT + 'svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"' + GT +
+            LT + 'defs' + GT +
+            LT + 'linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"' + GT +
+            LT + 'stop offset="0%" stop-color="#070b14"/' + GT +
+            LT + 'stop offset="50%" stop-color="#0d1526"/' + GT +
+            LT + 'stop offset="100%" stop-color="#100a1e"/' + GT +
+            LT + '/linearGradient' + GT +
+            LT + '/defs' + GT +
+            LT + 'rect width="960" height="540" fill="url(#bg)"/' + GT +
+            LT + 'circle cx="240" cy="160" r="190" fill="#10b981" fill-opacity="0.18"/' + GT +
+            LT + 'circle cx="720" cy="360" r="210" fill="#3b82f6" fill-opacity="0.18"/' + GT +
+            LT + 'text x="50%" y="45%" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="46" font-weight="800"' + GT +
+            'TuKuai-UI Player' +
+            LT + '/text' + GT +
+            LT + 'text x="50%" y="56%" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="18"' + GT +
+            'Offline 720p Demo Clip · Click Play or Capture Frame' +
+            LT + '/text' + GT +
+            LT + '/svg' + GT;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const themeCovers = {
+        dark: makeCoverSvg('#10b981', '#06b6d4', '#3b82f6', '◈'),
+        light: makeCoverSvg('#ec4899', '#8b5cf6', '#06b6d4', '✿'),
+        sunset: makeCoverSvg('#f59e0b', '#ea580c', '#e11d48', '☀'),
+        ocean: makeCoverSvg('#38bdf8', '#0ea5e9', '#6366f1', '≈'),
+        neon: makeCoverSvg('#d946ef', '#8b5cf6', '#06b6d4', '⚡')
+    };
+
+    const demoState = {
+        theme: 'dark',
+        audioUrl: createAmbientWavUrl(),
+        audioName: 'Ambient Glass Chords',
+        audioArtist: 'TuKuai-UI Synth Demo',
+        audioCover: themeCovers.dark,
+        videoUrl: '',
+        videoTitle: 'TuKuai Video Demo',
+        videoPic: makePosterSvg()
+    };
+
+    const audioStage = document.getElementById('audioStage');
+    const videoStage = document.getElementById('videoStage');
+    const audioSnippetEl = document.getElementById('audioSnippet');
+    const videoSnippetEl = document.getElementById('videoSnippet');
+
+    function updateDemoSnippets() {
+        audioSnippetEl.textContent =
+            LT + 'tukuai-audio theme="' + demoState.theme + '" url="./music.mp3" name="For River" artist="Kan Gao" loop' + GT +
+            LT + '/tukuai-audio' + GT;
+        videoSnippetEl.textContent =
+            LT + 'tukuai-player theme="' + demoState.theme + '" url="./demo.mp4" title="Demo Clip" loop' + GT +
+            LT + '/tukuai-player' + GT;
+    }
+
+    function mountOrUpdateAudio() {
+        let el = audioStage.querySelector('tukuai-audio');
+        if (!el) {
+            audioStage.innerHTML = '';
+            el = document.createElement('tukuai-audio');
+            el.setAttribute('theme', demoState.theme);
+            el.setAttribute('url', demoState.audioUrl);
+            el.setAttribute('name', demoState.audioName);
+            el.setAttribute('artist', demoState.audioArtist);
+            el.setAttribute('cover', demoState.audioCover);
+            el.setAttribute('loop', '');
+            audioStage.appendChild(el);
+        } else {
+            el.setAttribute('theme', demoState.theme);
+            el.setAttribute('url', demoState.audioUrl);
+            el.setAttribute('name', demoState.audioName);
+            el.setAttribute('artist', demoState.audioArtist);
+            el.setAttribute('cover', demoState.audioCover);
+        }
+    }
+
+    function attachWebmDurationFix(el) {
+        const video = el.querySelector('video');
+        if (!video) return;
+        const fixDuration = () => {
+            if (!Number.isFinite(video.duration)) {
+                const onResolved = () => {
+                    if (Number.isFinite(video.duration)) {
+                        video.removeEventListener('timeupdate', onResolved);
+                        video.currentTime = 0;
+                    }
+                };
+                video.addEventListener('timeupdate', onResolved);
+                video.currentTime = 1e6;
+            }
+        };
+        video.addEventListener('loadedmetadata', fixDuration, { once: true });
+    }
+
+    function mountOrUpdateVideo(isSynthesized) {
+        if (!demoState.videoUrl) {
+            videoStage.innerHTML = '';
+            const box = document.createElement('div');
+            box.className = 'video-status';
+            box.textContent = 'In-browser video synthesis is unavailable here. Click "Load Local Video" above to test playback.';
+            videoStage.appendChild(box);
+            return;
+        }
+
+        let el = videoStage.querySelector('tukuai-player');
+        if (!el) {
+            videoStage.innerHTML = '';
+            el = document.createElement('tukuai-player');
+            el.setAttribute('theme', demoState.theme);
+            el.setAttribute('url', demoState.videoUrl);
+            el.setAttribute('title', demoState.videoTitle);
+            el.setAttribute('pic', demoState.videoPic);
+            el.setAttribute('loop', '');
+            videoStage.appendChild(el);
+        } else {
+            el.setAttribute('theme', demoState.theme);
+            el.setAttribute('title', demoState.videoTitle);
+            el.setAttribute('url', demoState.videoUrl);
+        }
+
+        if (isSynthesized) attachWebmDurationFix(el);
+    }
+
+    function setComponentTheme(theme, syncGenerator) {
+        demoState.theme = theme;
+        document.querySelectorAll('.theme-pill').forEach((btn) => {
+            btn.classList.toggle('active', btn.dataset.theme === theme);
+        });
+
+        const liveAudio = audioStage.querySelector('tukuai-audio');
+        if (liveAudio) {
+            liveAudio.setAttribute('theme', theme);
+            if (demoState.audioCover.startsWith('data:image/svg+xml')) {
+                demoState.audioCover = themeCovers[theme];
+                liveAudio.setAttribute('cover', demoState.audioCover);
+            }
+        }
+
+        const liveVideo = videoStage.querySelector('tukuai-player');
+        if (liveVideo) liveVideo.setAttribute('theme', theme);
+
+        updateDemoSnippets();
+
+        if (syncGenerator) {
+            const genTheme = document.getElementById('gen-theme');
+            if (genTheme && genTheme.value !== theme) {
+                genTheme.value = theme;
+                renderGenCode();
+            }
+        }
+    }
+
+    document.getElementById('themeDock').addEventListener('click', (e) => {
+        const pill = e.target.closest('.theme-pill');
+        if (pill) setComponentTheme(pill.dataset.theme, true);
+    });
+
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const target = btn.dataset.copy === 'audio' ? audioSnippetEl : videoSnippetEl;
+            copyTextToClipboard(target.textContent, 'Snippet copied!');
+        });
+    });
+
+    // Local audio & video file picker with Blob URL cleanup
+    const localAudioInput = document.getElementById('localAudioInput');
+    const localVideoInput = document.getElementById('localVideoInput');
+    document.getElementById('pickAudioBtn').addEventListener('click', () => localAudioInput.click());
+    document.getElementById('pickVideoBtn').addEventListener('click', () => localVideoInput.click());
+
+    localAudioInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        if (demoState.audioUrl.startsWith('blob:')) URL.revokeObjectURL(demoState.audioUrl);
+        demoState.audioUrl = URL.createObjectURL(file);
+        demoState.audioName = file.name.replace(/\.[^/.]+$/, '');
+        demoState.audioArtist = 'Local Audio File';
+        mountOrUpdateAudio();
+        showToast('Loaded local audio: ' + file.name);
+    });
+
+    localVideoInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        if (demoState.videoUrl.startsWith('blob:')) URL.revokeObjectURL(demoState.videoUrl);
+        demoState.videoUrl = URL.createObjectURL(file);
+        demoState.videoTitle = file.name.replace(/\.[^/.]+$/, '');
+        mountOrUpdateVideo(false);
+        showToast('Loaded local video: ' + file.name);
+    });
+
+    // 2. Visual Code Generator Logic
     let lastGenType = 'audio';
-    let currentExportFormat = 'full'; // 'full' (standalone HTML) | 'snippet' (tag snippet only)
+    let currentExportFormat = 'full';
     let currentRawCode = '';
 
     function setExportFormat(format) {
@@ -1140,179 +1624,175 @@
         if (type !== lastGenType) {
             lastGenType = type;
             if (type === 'audio') {
-                document.getElementById('gen-url').value = 'https://music.163.com/song/media/outer/url?id=1436709403.mp3';
-                document.getElementById('gen-name').value = 'Summer Wind';
-                document.getElementById('gen-artist').value = 'HuoYang';
-                document.getElementById('gen-cover').value = 'https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=600&h=600&fit=crop&q=80';
-                document.getElementById('cover-format-tip').innerHTML = 'Supported: <code>.jpg</code>, <code>.png</code>, <code>.webp</code>, <code>.svg</code>, <code>.gif</code> · Recommended <strong>1:1 square</strong> aspect ratio';
+                document.getElementById('gen-url').value = 'https://example.com/music.mp3';
+                document.getElementById('gen-name').value = 'For River';
+                document.getElementById('gen-artist').value = 'Kan Gao';
+                document.getElementById('gen-cover').value = 'https://example.com/cover.jpg';
+                document.getElementById('cover-format-tip').innerHTML = 'Supported: <code>.jpg</code>, <code>.png</code>, <code>.webp</code>, <code>.svg</code> · Recommended <strong>1:1 square</strong> aspect ratio';
             } else {
-                document.getElementById('gen-url').value = 'https://www.w3schools.com/html/mov_bbb.mp4';
-                document.getElementById('gen-name').value = 'Big Buck Bunny (Open Movie Demo)';
-                document.getElementById('gen-cover').value = 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=1280&h=720&fit=crop&q=80';
-                document.getElementById('cover-format-tip').innerHTML = 'Supported: <code>.jpg</code>, <code>.png</code>, <code>.webp</code>, <code>.avif</code> · <strong>16:9 widescreen</strong> (e.g. 1280x720) strongly recommended';
+                document.getElementById('gen-url').value = 'https://example.com/demo.mp4';
+                document.getElementById('gen-name').value = 'Demo Clip';
+                document.getElementById('gen-cover').value = 'https://example.com/poster.jpg';
+                document.getElementById('cover-format-tip').innerHTML = 'Supported: <code>.jpg</code>, <code>.png</code>, <code>.webp</code>, <code>.avif</code> · <strong>16:9 widescreen</strong> recommended';
             }
         }
         renderGenCode();
     }
 
-    // Reset to defaults
+    function onGenThemeChange() {
+        const theme = document.getElementById('gen-theme').value;
+        setComponentTheme(theme, false);
+        renderGenCode();
+    }
+
     function resetGenDefaults() {
         const type = document.getElementById('gen-type').value;
         if (type === 'audio') {
-            document.getElementById('gen-url').value = 'https://music.163.com/song/media/outer/url?id=1436709403.mp3';
-            document.getElementById('gen-name').value = 'Summer Wind';
-            document.getElementById('gen-artist').value = 'HuoYang';
-            document.getElementById('gen-cover').value = 'https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=600&h=600&fit=crop&q=80';
-            document.getElementById('gen-mode').value = 'sunset';
+            document.getElementById('gen-url').value = 'https://example.com/music.mp3';
+            document.getElementById('gen-name').value = 'For River';
+            document.getElementById('gen-artist').value = 'Kan Gao';
+            document.getElementById('gen-cover').value = 'https://example.com/cover.jpg';
+            document.getElementById('gen-theme').value = 'dark';
             document.getElementById('gen-loop').checked = true;
             document.getElementById('gen-autoplay').checked = false;
-            document.getElementById('cover-format-tip').innerHTML = 'Supported: <code>.jpg</code>, <code>.png</code>, <code>.webp</code>, <code>.svg</code>, <code>.gif</code> · Recommended <strong>1:1 square</strong> aspect ratio';
+            document.getElementById('gen-muted').checked = false;
+            setComponentTheme('dark', false);
         } else {
-            document.getElementById('gen-url').value = 'https://www.w3schools.com/html/mov_bbb.mp4';
-            document.getElementById('gen-name').value = 'Big Buck Bunny (Open Movie Demo)';
-            document.getElementById('gen-cover').value = 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=1280&h=720&fit=crop&q=80';
-            document.getElementById('gen-mode').value = 'cyberpunk';
+            document.getElementById('gen-url').value = 'https://example.com/demo.mp4';
+            document.getElementById('gen-name').value = 'Demo Clip';
+            document.getElementById('gen-cover').value = 'https://example.com/poster.jpg';
+            document.getElementById('gen-theme').value = 'neon';
             document.getElementById('gen-loop').checked = false;
             document.getElementById('gen-autoplay').checked = false;
-            document.getElementById('cover-format-tip').innerHTML = 'Supported: <code>.jpg</code>, <code>.png</code>, <code>.webp</code>, <code>.avif</code> · <strong>16:9 widescreen</strong> (e.g. 1280x720) strongly recommended';
+            document.getElementById('gen-muted').checked = false;
+            setComponentTheme('neon', false);
         }
         renderGenCode();
         showToast('Default configuration restored.');
     }
 
-    // Generate HTML / Tag String
     function generateCodeString(format) {
         const type = document.getElementById('gen-type').value;
         const url = document.getElementById('gen-url').value || 'https://example.com/media.mp3';
-        const name = document.getElementById('gen-name').value || (type === 'audio' ? 'Summer Wind' : 'TuKuai Demo Video');
+        const name = document.getElementById('gen-name').value || (type === 'audio' ? 'For River' : 'Demo Clip');
         const artist = document.getElementById('gen-artist').value;
         const cover = document.getElementById('gen-cover').value;
-        const mode = document.getElementById('gen-mode').value;
+        const theme = document.getElementById('gen-theme').value;
         const isLoop = document.getElementById('gen-loop').checked;
         const isAutoplay = document.getElementById('gen-autoplay').checked;
+        const isMuted = document.getElementById('gen-muted').checked;
+
+        const scriptTag = LT + 'script src="' + CDN_URL + '"' + GT + LT + '/script' + GT;
 
         if (format === 'full') {
             if (type === 'audio') {
-                return `<!DOCTYPE html>\n` +
-                    `<html lang="en">\n` +
-                    `<head>\n` +
-                    `    <!-- Declare UTF-8 encoding first so local HTML files render cleanly across OSes -->\n` +
-                    `    <meta charset="UTF-8">\n` +
-                    `    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n` +
-                    `    <title>${name} - Audio Player</title>\n\n` +
-                    `    <!-- 1. Import TuKuai-UI script (Shadow DOM styles built in, no extra CSS needed) -->\n` +
-                    `    <script src="https://cdn.jsdelivr.net/gh/GallantTarry/tukuai-studio@v1.0.0/tukuai-ui.min.js"><` + `/script>\n\n` +
-                    `    <style>\n` +
-                    `        /* Centered layout & dark stage */\n` +
-                    `        body {\n` +
-                    `            margin: 0;\n` +
-                    `            padding: 40px 20px;\n` +
-                    `            min-height: 100vh;\n` +
-                    `            display: flex;\n` +
-                    `            align-items: center;\n` +
-                    `            justify-content: center;\n` +
-                    `            background: #090d16;\n` +
-                    `            box-sizing: border-box;\n` +
-                    `            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;\n` +
-                    `        }\n` +
-                    `        /* Responsive width so the progress bar expands smoothly */\n` +
-                    `        tukuai-audio {\n` +
-                    `            width: 100%;\n` +
-                    `            max-width: 720px;\n` +
-                    `        }\n` +
-                    `    </style>\n` +
-                    `</head>\n` +
-                    `<body>\n\n` +
-                    `    <!-- 2. TuKuai Audio Player Component -->\n` +
-                    `    <tukuai-audio\n` +
-                    `        url="${url}"\n` +
-                    `        name="${name}"\n` +
-                    (artist ? `        artist="${artist}"\n` : '') +
-                    (cover ? `        cover="${cover}"\n` : '') +
-                    `        mode="${mode}"` +
-                    (isLoop ? `\n        loop` : '') +
-                    (isAutoplay ? `\n        autoplay` : '') +
-                    `>\n` +
-                    `    </tukuai-audio>\n\n` +
-                    `</body>\n` +
-                    `</html>`;
+                return '<!DOCTYPE html>\n' +
+                    '<html lang="en">\n' +
+                    '<head>\n' +
+                    '    <meta charset="UTF-8">\n' +
+                    '    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+                    '    <title>' + name + ' - Audio Player</title>\n\n' +
+                    '    <!-- 1. Import TuKuai-UI from jsDelivr CDN -->\n' +
+                    '    ' + scriptTag + '\n\n' +
+                    '    <style>\n' +
+                    '        body {\n' +
+                    '            margin: 0;\n' +
+                    '            padding: 40px 20px;\n' +
+                    '            min-height: 100vh;\n' +
+                    '            display: flex;\n' +
+                    '            align-items: center;\n' +
+                    '            justify-content: center;\n' +
+                    '            background: #090d16;\n' +
+                    '            box-sizing: border-box;\n' +
+                    '        }\n' +
+                    '        tukuai-audio {\n' +
+                    '            width: 100%;\n' +
+                    '            max-width: 720px;\n' +
+                    '        }\n' +
+                    '    </style>\n' +
+                    '</head>\n' +
+                    '<body>\n\n' +
+                    '    <!-- 2. TuKuai Audio Player Component -->\n' +
+                    '    <tukuai-audio\n' +
+                    '        url="' + url + '"\n' +
+                    '        name="' + name + '"\n' +
+                    (artist ? '        artist="' + artist + '"\n' : '') +
+                    (cover ? '        cover="' + cover + '"\n' : '') +
+                    '        theme="' + theme + '"' +
+                    (isLoop ? '\n        loop' : '') +
+                    '>\n' +
+                    '    </tukuai-audio>\n\n' +
+                    '</body>\n' +
+                    '</html>';
             } else {
-                return `<!DOCTYPE html>\n` +
-                    `<html lang="en">\n` +
-                    `<head>\n` +
-                    `    <!-- Declare UTF-8 encoding first so local HTML files render cleanly across OSes -->\n` +
-                    `    <meta charset="UTF-8">\n` +
-                    `    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n` +
-                    `    <title>${name} - Video Player</title>\n\n` +
-                    `    <!-- 1. Import TuKuai-UI script (Shadow DOM styles built in, no extra CSS needed) -->\n` +
-                    `    <script src="https://cdn.jsdelivr.net/gh/GallantTarry/tukuai-studio@v1.0.0/tukuai-ui.min.js"><` + `/script>\n\n` +
-                    `    <style>\n` +
-                    `        /* Centered layout & dark stage */\n` +
-                    `        body {\n` +
-                    `            margin: 0;\n` +
-                    `            padding: 40px 20px;\n` +
-                    `            min-height: 100vh;\n` +
-                    `            display: flex;\n` +
-                    `            align-items: center;\n` +
-                    `            justify-content: center;\n` +
-                    `            background: #090d16;\n` +
-                    `            box-sizing: border-box;\n` +
-                    `            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;\n` +
-                    `        }\n` +
-                    `        /* Responsive width so controls & seek bar scale cleanly */\n` +
-                    `        tukuai-player {\n` +
-                    `            width: 100%;\n` +
-                    `            max-width: 860px;\n` +
-                    `        }\n` +
-                    `    </style>\n` +
-                    `</head>\n` +
-                    `<body>\n\n` +
-                    `    <!-- 2. TuKuai Video Player Component -->\n` +
-                    `    <tukuai-player\n` +
-                    `        url="${url}"\n` +
-                    `        title="${name}"\n` +
-                    (cover ? `        pic="${cover}"\n` : '') +
-                    `        mode="${mode}"` +
-                    (isLoop ? `\n        loop` : '') +
-                    (isAutoplay ? `\n        autoplay` : '') +
-                    `>\n` +
-                    `    </tukuai-player>\n\n` +
-                    `</body>\n` +
-                    `</html>`;
+                return '<!DOCTYPE html>\n' +
+                    '<html lang="en">\n' +
+                    '<head>\n' +
+                    '    <meta charset="UTF-8">\n' +
+                    '    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+                    '    <title>' + name + ' - Video Player</title>\n\n' +
+                    '    <!-- 1. Import TuKuai-UI from jsDelivr CDN -->\n' +
+                    '    ' + scriptTag + '\n\n' +
+                    '    <style>\n' +
+                    '        body {\n' +
+                    '            margin: 0;\n' +
+                    '            padding: 40px 20px;\n' +
+                    '            min-height: 100vh;\n' +
+                    '            display: flex;\n' +
+                    '            align-items: center;\n' +
+                    '            justify-content: center;\n' +
+                    '            background: #090d16;\n' +
+                    '            box-sizing: border-box;\n' +
+                    '        }\n' +
+                    '        tukuai-player {\n' +
+                    '            width: 100%;\n' +
+                    '            max-width: 860px;\n' +
+                    '        }\n' +
+                    '    </style>\n' +
+                    '</head>\n' +
+                    '<body>\n\n' +
+                    '    <!-- 2. TuKuai Video Player Component -->\n' +
+                    '    <tukuai-player\n' +
+                    '        url="' + url + '"\n' +
+                    '        title="' + name + '"\n' +
+                    (cover ? '        pic="' + cover + '"\n' : '') +
+                    '        theme="' + theme + '"' +
+                    (isLoop ? '\n        loop' : '') +
+                    (isAutoplay ? '\n        autoplay' : '') +
+                    (isMuted ? '\n        muted' : '') +
+                    '>\n' +
+                    '    </tukuai-player>\n\n' +
+                    '</body>\n' +
+                    '</html>';
             }
         } else {
-            // Snippet only
             if (type === 'audio') {
-                return `<!-- Ensure your host <head> includes <meta charset="UTF-8"> -->\n\n` +
-                    `<!-- 1. Import TuKuai-UI script (once per page) -->\n` +
-                    `<script src="https://cdn.jsdelivr.net/gh/GallantTarry/tukuai-studio@v1.0.0/tukuai-ui.min.js"><` + `/script>\n\n` +
-                    `<!-- 2. Audio Player Component (set width: 100% for responsive controls) -->\n` +
-                    `<tukuai-audio\n` +
-                    `    style="width: 100%; max-width: 720px;"\n` +
-                    `    url="${url}"\n` +
-                    `    name="${name}"\n` +
-                    (artist ? `    artist="${artist}"\n` : '') +
-                    (cover ? `    cover="${cover}"\n` : '') +
-                    `    mode="${mode}"` +
-                    (isLoop ? `\n    loop` : '') +
-                    (isAutoplay ? `\n    autoplay` : '') +
-                    `>\n` +
-                    `</tukuai-audio>`;
+                return '<!-- 1. Import TuKuai-UI once per page (or via npm: import \'tukuai-ui\') -->\n' +
+                    scriptTag + '\n\n' +
+                    '<!-- 2. Audio Player Component -->\n' +
+                    '<tukuai-audio\n' +
+                    '    url="' + url + '"\n' +
+                    '    name="' + name + '"\n' +
+                    (artist ? '    artist="' + artist + '"\n' : '') +
+                    (cover ? '    cover="' + cover + '"\n' : '') +
+                    '    theme="' + theme + '"' +
+                    (isLoop ? '\n    loop' : '') +
+                    '>\n' +
+                    '</tukuai-audio>';
             } else {
-                return `<!-- Ensure your host <head> includes <meta charset="UTF-8"> -->\n\n` +
-                    `<!-- 1. Import TuKuai-UI script (once per page) -->\n` +
-                    `<script src="https://cdn.jsdelivr.net/gh/GallantTarry/tukuai-studio@v1.0.0/tukuai-ui.min.js"><` + `/script>\n\n` +
-                    `<!-- 2. Video Player Component (set width: 100% for responsive controls) -->\n` +
-                    `<tukuai-player\n` +
-                    `    style="width: 100%; max-width: 860px;"\n` +
-                    `    url="${url}"\n` +
-                    `    title="${name}"\n` +
-                    (cover ? `    pic="${cover}"\n` : '') +
-                    `    mode="${mode}"` +
-                    (isLoop ? `\n    loop` : '') +
-                    (isAutoplay ? `\n    autoplay` : '') +
-                    `>\n` +
-                    `</tukuai-player>`;
+                return '<!-- 1. Import TuKuai-UI once per page (or via npm: import \'tukuai-ui\') -->\n' +
+                    scriptTag + '\n\n' +
+                    '<!-- 2. Video Player Component -->\n' +
+                    '<tukuai-player\n' +
+                    '    url="' + url + '"\n' +
+                    '    title="' + name + '"\n' +
+                    (cover ? '    pic="' + cover + '"\n' : '') +
+                    '    theme="' + theme + '"' +
+                    (isLoop ? '\n    loop' : '') +
+                    (isAutoplay ? '\n    autoplay' : '') +
+                    (isMuted ? '\n    muted' : '') +
+                    '>\n' +
+                    '</tukuai-player>';
             }
         }
     }
@@ -1322,15 +1802,21 @@
         const artistGroup = document.getElementById('group-artist');
         const labelName = document.getElementById('label-name');
         const labelCover = document.getElementById('label-cover');
+        const wrapAutoplay = document.getElementById('wrap-autoplay');
+        const wrapMuted = document.getElementById('wrap-muted');
 
         if (type === 'audio') {
             artistGroup.style.display = 'block';
-            labelName.innerText = 'Track Name (name)';
-            labelCover.innerText = 'Album Cover (cover)';
+            wrapAutoplay.style.display = 'none';
+            wrapMuted.style.display = 'none';
+            labelName.textContent = 'Track Name (name)';
+            labelCover.textContent = 'Album Cover (cover)';
         } else {
             artistGroup.style.display = 'none';
-            labelName.innerText = 'Video Title (title)';
-            labelCover.innerText = 'Poster Image (pic)';
+            wrapAutoplay.style.display = 'inline-flex';
+            wrapMuted.style.display = 'inline-flex';
+            labelName.textContent = 'Video Title (title)';
+            labelCover.textContent = 'Poster Image (pic)';
         }
 
         currentRawCode = generateCodeString(currentExportFormat);
@@ -1340,52 +1826,53 @@
         }
     }
 
-    // Minimalist Syntax Highlighter
+    // Minimalist Syntax Highlighter (entity-safe)
     function highlightHtml(code) {
         if (!code) return '';
 
-        // Escape HTML entities
         let html = code
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
+            .replace(/&/g, ENT_AMP)
+            .replace(/</g, ENT_LT)
+            .replace(/>/g, ENT_GT)
+            .replace(/"/g, ENT_QUOT);
 
-        // 1. Comments
-        html = html.replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="hl-comment">$1</span>');
+        html = html.replace(new RegExp('(' + ENT_LT + '!--[\\s\\S]*?--' + ENT_GT + ')', 'g'), '<span class="hl-comment">$1</span>');
+        html = html.replace(new RegExp('(' + ENT_LT + '!DOCTYPE[\\s\\S]*?' + ENT_GT + ')', 'gi'), '<span class="hl-doctype">$1</span>');
+        html = html.replace(
+            new RegExp('(' + ENT_LT + 'style' + ENT_GT + ')([\\s\\S]*?)(' + ENT_LT + '\\/style' + ENT_GT + ')', 'gi'),
+            function(m, p1, p2, p3) {
+                let css = p2;
+                css = css.replace(/(\/\*[\s\S]*?\*\/)/g, '<span class="hl-comment">$1</span>');
+                css = css.replace(/([a-zA-Z-]+)(\s*:\s*)([^;]+)(;)/g, '<span class="hl-prop">$1</span>$2<span class="hl-val">$3</span>$4');
+                css = css.replace(/([a-zA-Z0-9_\-,\s]+)(\s*\{)/g, '<span class="hl-selector">$1</span>$2');
+                return '<span class="hl-tag">' + p1 + '</span>' + css + '<span class="hl-tag">' + p3 + '</span>';
+            }
+        );
 
-        // 2. DOCTYPE
-        html = html.replace(/(&lt;!DOCTYPE[\s\S]*?&gt;)/gi, '<span class="hl-doctype">$1</span>');
-
-        // 3. Inline CSS style blocks
-        html = html.replace(/(&lt;style&gt;)([\s\S]*?)(&lt;\/style&gt;)/gi, function(m, p1, p2, p3) {
-            let css = p2;
-            css = css.replace(/(\/\*[\s\S]*?\*\/)/g, '<span class="hl-comment">$1</span>');
-            css = css.replace(/([a-zA-Z-]+)(\s*:\s*)([^;]+)(;)/g, '<span class="hl-prop">$1</span>$2<span class="hl-val">$3</span>$4');
-            css = css.replace(/([a-zA-Z0-9_\-,\s]+)(\s*\{)/g, '<span class="hl-selector">$1</span>$2');
-            return '<span class="hl-tag">' + p1 + '</span>' + css + '<span class="hl-tag">' + p3 + '</span>';
-        });
-
-        // 4. HTML tags & attributes
-        html = html.replace(/(&lt;\/?[a-zA-Z0-9-]+)([\s\S]*?)(&gt;)/g, function(match, openTag, attrs, closeTag) {
-            if (openTag.indexOf('style') !== -1) return match;
-            let styledAttrs = attrs.replace(/([a-zA-Z0-9-]+)(?:(=)(&quot;[\s\S]*?&quot;|'[\s\S]*?'))?/g, function(m, attrName, eq, val) {
-                if (val) {
-                    return '<span class="hl-attr">' + attrName + '</span>' + eq + '<span class="hl-str">' + val + '</span>';
-                } else {
-                    return '<span class="hl-attr">' + attrName + '</span>';
-                }
-            });
-            return '<span class="hl-tag">' + openTag + '</span>' + styledAttrs + '<span class="hl-tag">' + closeTag + '</span>';
-        });
+        html = html.replace(
+            new RegExp('(' + ENT_LT + '\\/?[a-zA-Z0-9-]+)([\\s\\S]*?)(' + ENT_GT + ')', 'g'),
+            function(match, openTag, attrs, closeTag) {
+                if (openTag.indexOf('style') !== -1) return match;
+                const styledAttrs = attrs.replace(
+                    new RegExp('([a-zA-Z0-9-]+)(?:(=)(' + ENT_QUOT + '[\\s\\S]*?' + ENT_QUOT + '|\\\'[\\s\\S]*?\\\'))?', 'g'),
+                    function(m, attrName, eq, val) {
+                        if (val) {
+                            return '<span class="hl-attr">' + attrName + '</span>' + eq + '<span class="hl-str">' + val + '</span>';
+                        }
+                        return '<span class="hl-attr">' + attrName + '</span>';
+                    }
+                );
+                return '<span class="hl-tag">' + openTag + '</span>' + styledAttrs + '<span class="hl-tag">' + closeTag + '</span>';
+            }
+        );
 
         return html;
     }
 
-    // Copy generated snippet
+    // 3. Copy & Toast Helpers
     function copyGeneratedCode() {
         const msg = currentExportFormat === 'full'
-            ? 'Copied full standalone HTML template (with UTF-8)!'
+            ? 'Copied full standalone HTML template!'
             : 'Copied component snippet!';
         copyTextToClipboard(currentRawCode, msg);
 
@@ -1393,32 +1880,26 @@
         if (btnText) {
             const originalText = btnText.textContent;
             btnText.textContent = 'Copied!';
-            setTimeout(() => {
-                btnText.textContent = originalText;
-            }, 1800);
+            setTimeout(() => { btnText.textContent = originalText; }, 1800);
         }
     }
 
-    // Copy CDN script tag
     function copyCdnScript() {
-        const cdnScript = '<script src="https://cdn.jsdelivr.net/gh/GallantTarry/tukuai-studio@v1.0.0/tukuai-ui.min.js"><' + '/script>';
-        copyTextToClipboard(cdnScript, 'CDN script tag copied!');
+        copyTextToClipboard(LT + 'script src="' + CDN_URL + '"' + GT + LT + '/script' + GT, 'CDN script tag copied!');
     }
 
-    // Backward-compatible alias
-    function copyText(text, msg) {
-        copyTextToClipboard(text, msg);
+    function copyNpmInstall() {
+        copyTextToClipboard('npm install tukuai-ui', 'npm install command copied!');
     }
 
-    // Clipboard helper
+    function copyNpmImport() {
+        copyTextToClipboard("import 'tukuai-ui';", 'Import statement copied!');
+    }
+
     function copyTextToClipboard(text, msg) {
         if (!text) return;
         if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(text).then(() => {
-                showToast(msg || 'Copied!');
-            }).catch(() => {
-                fallbackCopy(text, msg);
-            });
+            navigator.clipboard.writeText(text).then(() => showToast(msg || 'Copied!')).catch(() => fallbackCopy(text, msg));
         } else {
             fallbackCopy(text, msg);
         }
@@ -1436,13 +1917,8 @@
         ta.focus();
         ta.select();
         try {
-            const ok = document.execCommand('copy');
-            if (ok) {
-                showToast(msg || 'Copied!');
-            } else {
-                showToast('Copy failed — please select manually');
-            }
-        } catch (err) {
+            showToast(document.execCommand('copy') ? (msg || 'Copied!') : 'Copy failed — please select manually');
+        } catch {
             showToast('Copy failed — please select manually');
         }
         document.body.removeChild(ta);
@@ -1451,47 +1927,51 @@
     let toastTimer = null;
     function showToast(msg) {
         const toast = document.getElementById('toast');
-        document.getElementById('toast-text').innerText = msg;
+        document.getElementById('toast-text').textContent = msg;
         toast.classList.add('show');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-            toast.classList.remove('show');
-        }, 2400);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
     }
 
-    // Sync theme on initial load
-    applyTheme(document.documentElement.dataset.theme || 'dark');
-
-    // ==========================================
-    // Embedded Light / Dark Theme Sync Core
-    // ==========================================
+    // 4. Host Light / Dark Theme Sync (TuKuai Studio)
     function applyTheme(theme) {
         if (theme !== 'light' && theme !== 'dark') return;
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.colorScheme = theme;
     }
 
-    // Listen for theme broadcasts from host index.html
+    applyTheme(document.documentElement.dataset.theme || 'dark');
+
     window.addEventListener('message', (event) => {
         if (event.data && event.data.type === 'tukuai-theme') {
             applyTheme(event.data.theme);
         }
     });
 
+    // 5. Initial Mount
     window.addEventListener('DOMContentLoaded', () => {
-        renderGenCode();
-    });
-
-    // Suppress all native hover tooltips across the page
-    document.addEventListener('mouseover', e => {
-        let el = e.target;
-        while (el && el !== document) {
-            if (el.hasAttribute && el.hasAttribute('title')) {
-                el.removeAttribute('title');
-            }
-            el = el.parentElement;
+        const cdnCodeEl = document.getElementById('cdn-url-code');
+        if (cdnCodeEl) {
+            cdnCodeEl.innerHTML = highlightHtml(LT + 'script src="' + CDN_URL + '"' + GT + LT + '/script' + GT);
         }
-    }, { capture: true, passive: true });
+        updateDemoSnippets();
+        renderGenCode();
+
+        if (!customElements.get('tukuai-audio') || !customElements.get('tukuai-player')) {
+            showToast('Failed to load tukuai-ui from CDN — check network connection.');
+            return;
+        }
+
+        mountOrUpdateAudio();
+        createDemoVideoUrl().then((url) => {
+            if (!demoState.videoUrl) {
+                demoState.videoUrl = url;
+                mountOrUpdateVideo(true);
+            } else if (url) {
+                URL.revokeObjectURL(url);
+            }
+        });
+    });
 </script>
 
 </body>
